@@ -1,0 +1,736 @@
+'use strict';
+
+/* Cases: every number comes from Barys's CV. `chart` picks what the card draws. No creatives in the cases:
+   the ads that may be shown live in the "Creative samples" reel below. */
+const cases = [
+  {
+    id: 'withings', name: 'Withings', chart: 'pair',
+    dates: [2025, 0, 4], short: 'purchaseRoas',
+    metrics: [
+      ['purchaseRoas', ['roas', 2.1, 2.6]],
+      ['monthlySpend', ['usdCompact', 125000, 200000]],
+      ['purchaseTarget', ['ratio', 4, 24]]
+    ]
+  },
+  {
+    id: 'starleads', name: 'Starleads', chart: 'regions',
+    dates: [2026, 0, 5], short: 'monthlySpend',
+    metrics: [
+      ['monthlySpend', ['usdCompact', 840000, 1200000]],
+      ['winRate', ['percent', 18], ['ratio', 22, 120]],
+      ['team', ['number', 50]],
+      ['hired', ['number', 16]]
+    ],
+    regions: [[-24, 2.8], [-19, 2.5], [-21, 2.3], [-16, 2.2], [-27, 2.7], [-13, 1.9]]
+  },
+  {
+    id: 'toggle-vpn', name: 'Toggle VPN', chart: 'pair',
+    dates: [2024, 1, 6], short: 'cpi',
+    metrics: [
+      ['cpi', ['usdCents', 4, 3.25]],
+      ['monthlySpend', ['usdCompact', 58000, 80000]],
+      ['subscriptionRoas', ['roas', 1.43]],
+      ['winRate', ['percent', 15], ['ratio', 4, 27]]
+    ]
+  },
+  {
+    id: 'new-mind-start', name: 'New Mind Start', chart: 'pair',
+    dates: [2024, 0, 5], short: 'subscriptionCpa',
+    metrics: [
+      ['subscriptionCpa', ['usd', 60, 50]],
+      ['subscriptionRoas', ['roas', 1.4, 1.8]],
+      ['monthlySpend', ['usdCompact', 41000, 60000]],
+      ['winRate', ['percent', 19], ['ratio', 5, 26]]
+    ]
+  },
+  {
+    id: 'careerist', name: 'Careerist', chart: 'pair',
+    dates: [2022, 0, 5], short: 'qualifiedCpl',
+    metrics: [
+      ['qualifiedCpl', ['usd', 46, 39]],
+      ['monthlySpend', ['usdCompact', 190000, 250000]],
+      ['courseRoas', ['roas', 2.9]],
+      ['winRate', ['percent', 21], ['ratio', 7, 34]]
+    ]
+  },
+  {
+    id: 'aesop', name: 'Aesop', chart: 'views',
+    dates: [2026, 2, 4], short: 'igViews',
+    metrics: [
+      ['igViews', ['compactPair', 180000, 371000]],
+      ['typicalViews', ['approximate', 80000]],
+      ['viewMultiple', ['roasPair', 2.3, 4.6]]
+    ]
+  }
+];
+/* Ads Manager screenshots per case (assets/reports/). Creative thumbnails of NDA cases are blurred in the files. */
+const reports = { withings: 1, starleads: 1, 'toggle-vpn': 1, 'new-mind-start': 1, careerist: 1 };
+
+/* Creative samples: Barys's ads hosted on Bunny Stream (library 767740). A cover (Bunny's thumbnail) stands in
+   until a click; then the player loads and starts, and every other player pauses (player.js protocol). */
+const reelLibrary = '767740';
+const reelThumbs = 'https://vz-49014d1d-6ad.b-cdn.net';
+const reel = [
+  '89193459-394c-4d10-a8cd-deacf1453b03', 'f6c3813d-b7c0-4b8a-bdf1-090a525c550d', '30634a8b-9cd1-475e-9c62-6938639b52cc',
+  '9dddb24b-0a09-47af-9b9e-3d41ece93032', '1608c508-31e5-4ac9-a6e3-0c244ff0da0d', '475d0ea9-ef06-4a42-aa15-34ee69b4115c',
+  '34f68896-21c3-4c55-99a3-30a4ae389fa6', '347502e9-55f7-4e63-815a-27ddf88d56fa', '95927784-9663-4c26-b19e-8dc5d41373d5',
+  '28f2f964-1d15-43c2-b1d6-4322609fde45', 'f6c1e766-aca3-4fb3-9ede-6939aeb9e4ba'
+];
+
+/* How I work: five steps, each shown two ways: by hand (tools I use) and with AI agents (what I automate). */
+const steps = [
+  { key: 's1', visual: 'research',
+    hand: ['BigSpy', 'Meta Ad Library', 'TikTok Creative Center', 'Claude', 'ChatGPT'],
+    agents: ['Claude Code', 'MCP', 'n8n', 'Apify'] },
+  { key: 's2', visual: 'hooks',
+    hand: ['Claude', 'ChatGPT', 'Canva', 'Photoshop'],
+    agents: ['Claude', 'ChatGPT', 'n8n'] },
+  { key: 's3', visual: 'production',
+    hand: ['GPT Image', 'Nano Banana Pro', 'Higgsfield', 'ComfyUI', 'Veo', 'Kling', 'Seedance', 'Runway', 'Wan', 'ElevenLabs', 'Suno', 'Premiere Pro', 'After Effects'],
+    agents: ['ComfyUI', 'Higgsfield', 'ElevenLabs API', 'n8n'] },
+  { key: 's4', visual: 'testing',
+    hand: ['Meta Ads', 'TikTok Ads', 'Google / YouTube Ads'],
+    agents: ['Claude Code', 'Google Sheets', 'Meta Marketing API'] },
+  { key: 's5', visual: 'decide',
+    hand: ['Meta Ads Manager', 'TikTok Ads Manager', 'Google Sheets', 'Looker Studio'],
+    agents: ['Meta Marketing API', 'Claude Code', 'n8n', 'Looker Studio'] }
+];
+
+const pairTypes = new Set(['usdCompact', 'usd', 'usdCents', 'roas']);
+const languageSelect = document.querySelector('#lang');
+const caseGrid = document.querySelector('#case-grid');
+const caseDialog = document.querySelector('#case-dialog');
+const mediaDialog = document.querySelector('#media-dialog');
+const caseContent = document.querySelector('#case-content');
+const mediaContent = document.querySelector('#media-content');
+const closeCase = document.querySelector('#close-case');
+const closeMedia = document.querySelector('#close-media');
+const mediaPrev = document.querySelector('#media-prev');
+const mediaNext = document.querySelector('#media-next');
+const mediaCount = document.querySelector('#media-count');
+const reelStrip = document.querySelector('#reel-strip');
+const proc = document.querySelector('#proc');
+const modeButtons = document.querySelectorAll('[data-mode]');
+const localeAliases = { no: 'nb', nn: 'nb' };
+const menuButton = document.querySelector('.menu-button');
+const siteNav = document.querySelector('#site-nav');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');
+
+function storedLanguage() {
+  try {
+    return localStorage.getItem('barys-portfolio-language');
+  } catch {
+    return null;
+  }
+}
+
+function supportedLanguage(raw) {
+  const language = raw?.toLowerCase().split('-')[0];
+  const code = localeAliases[language] || language;
+  return Object.hasOwn(locales, code) ? code : null;
+}
+
+// The visitor's browser languages, in their order of preference: the first one the site has wins.
+function browserLanguage() {
+  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const raw of preferred) {
+    const code = supportedLanguage(raw);
+    if (code) return code;
+  }
+  return null;
+}
+
+// A ?lang= link wins, then a language the visitor picked here before, then the browser's, then English.
+let language = supportedLanguage(new URLSearchParams(location.search).get('lang'))
+  || supportedLanguage(storedLanguage()) || browserLanguage() || 'en';
+let requestedCase;
+let returnFocus;
+let previousHash;
+let mediaIndex = 0;
+let activeStep = 0;
+let processMode = 'hand';
+let mediaItems = [];
+
+function formatMetric([type, ...values]) {
+  const formatted = values.map((value) => {
+    switch (type) {
+      case 'usdCompact':
+        return '$' + new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(value >= 1e6 ? value / 1e6 : value / 1e3)
+          + (value >= 1e6 ? 'M' : 'K');
+      case 'usd':
+      case 'usdCents':
+        return new Intl.NumberFormat(language, {
+          style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol',
+          minimumFractionDigits: type === 'usdCents' ? 2 : 0, maximumFractionDigits: type === 'usdCents' ? 2 : 0
+        }).format(value);
+      case 'roas':
+      case 'roasPair':
+        return new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(value) + '×';
+      case 'percent':
+        return new Intl.NumberFormat(language, { style: 'percent' }).format(value / 100).replace('-', '−');
+      case 'compact':
+      case 'compactPair':
+      case 'approximate':
+        return new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 }).format(value);
+      default:
+        return new Intl.NumberFormat(language).format(value);
+    }
+  });
+  if (type === 'approximate') return '≈' + formatted[0];
+  if (type === 'ratio') return formatted.join(' / ');
+  if (type.endsWith('Pair')) return formatted.join(' · ');
+  return formatted.join(' → ');
+}
+
+function dateRange([year, firstMonth, lastMonth]) {
+  const formatter = new Intl.DateTimeFormat(language, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return formatter.formatRange(new Date(Date.UTC(year, firstMonth, 1)), new Date(Date.UTC(year, lastMonth, 1)));
+}
+
+function monthLabel(year, month) {
+  return new Intl.DateTimeFormat(language, { month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(year, month, 1)));
+}
+
+function change(from, to) {
+  const delta = Math.round((to - from) / from * 100);
+  return (delta > 0 ? '+' : '') + formatMetric(['percent', delta]);
+}
+
+/* ---------- charts ---------- */
+
+function pairChart(entry, value, labels, delta) {
+  const [type, from, to] = value;
+  const max = Math.max(from, to);
+  const [year, first, last] = entry.dates;
+  const [fromLabel, toLabel] = labels || [monthLabel(year, first), monthLabel(year, last)];
+  return `<div class="vbars">
+    <div class="vbar"><b>${formatMetric([type, from])}</b><span class="vbar-col" style="--h: ${(from / max * 100).toFixed(1)}%"></span><span class="vbar-when">${fromLabel}</span></div>
+    <div class="vbar is-new"><b>${formatMetric([type, to])} <i class="delta">${delta || change(from, to)}</i></b><span class="vbar-col" style="--h: ${(to / max * 100).toFixed(1)}%"></span><span class="vbar-when">${toLabel}</span></div>
+  </div>`;
+}
+
+function regionChart(entry, names) {
+  return `<div class="hbars">${entry.regions.map(([delta], index) => `
+    <div class="hbar is-new"><span class="hbar-name">${names[index]}</span>
+      <span class="hbar-track"><span class="hbar-fill" style="--w: ${(Math.abs(delta) / 27 * 100).toFixed(1)}%"></span></span>
+      <span class="hbar-value">${formatMetric(['percent', delta])}</span></div>`).join('')}</div>`;
+}
+
+function viewsChart(ui) {
+  const rows = [[ui.typicalViews, 80000, null], [ui.illustrated, 180000, 2.3], [ui.photoreal, 371000, 4.6]];
+  return `<div class="hbars">${rows.map(([name, views, multiple], i) => `
+    <div class="hbar${i ? ' is-new' : ''}"><span class="hbar-name">${name}</span>
+      <span class="hbar-track"><span class="hbar-fill" style="--w: ${(views / 371000 * 100).toFixed(1)}%"></span></span>
+      <span class="hbar-value">${i ? formatMetric(['compactPair', views]) : formatMetric(['approximate', views])}${multiple ? ` <i class="delta">${formatMetric(['roas', multiple])}</i>` : ''}</span>
+    </div>`).join('')}</div>`;
+}
+
+function dots(hit, total) {
+  return `<div class="dots${total > 60 ? ' dots-small' : ''}" aria-hidden="true">${'<i class="hit"></i>'.repeat(hit)}${'<i></i>'.repeat(total - hit)}</div>`;
+}
+
+/* Every card draws the same thing: its headline metric before and after. Aesop: a typical video against the best film. */
+function cardChart(entry, ui) {
+  if (entry.id === 'aesop') return pairChart(entry, ['compact', 80000, 371000], [ui.typicalViews, ui.photoreal], formatMetric(['roas', 4.6]));
+  return pairChart(entry, entry.metrics.find(([label]) => label === entry.short)[1]);
+}
+
+function cardResult(entry, ui) {
+  if (entry.id === 'aesop') return [formatMetric(['roas', 4.6]), ui.viewMultiple];
+  const [label, value] = entry.metrics.find(([metricLabel]) => metricLabel === entry.short);
+  return [change(value[1], value[2]), ui[label]];
+}
+
+function vizTile(entry, [label, value, detail], ui) {
+  const [type, ...values] = value;
+  if (entry.id === 'aesop') {
+    if (label !== 'igViews') return '';
+    return `<div class="viz viz-wide"><p class="viz-label">${ui[label]}</p><p class="viz-value">${formatMetric(value)}</p>${viewsChart(ui)}</div>`;
+  }
+  if (pairTypes.has(type) && values.length === 2) {
+    return `<div class="viz"><p class="viz-label">${ui[label]}</p>${pairChart(entry, value)}</div>`;
+  }
+  const ratio = type === 'ratio' ? value : detail?.[0] === 'ratio' ? detail : null;
+  if (ratio) {
+    return `<div class="viz">
+      <p class="viz-label">${ui[label]}</p>
+      <p class="viz-value">${formatMetric(value)}${detail ? ` <span class="viz-sub">${formatMetric(detail)}</span>` : ''}</p>
+      ${dots(ratio[1], ratio[2])}
+    </div>`;
+  }
+  return `<div class="viz viz-single"><p class="viz-label">${ui[label]}</p><p class="viz-value">${formatMetric(value)}</p></div>`;
+}
+
+function renderRegions(entry, locale) {
+  if (!entry.regions) return '';
+  const ui = locale.ui;
+  const rows = entry.regions.map(([delta, roas], index) => `<tr><th scope="row">${locale.regions[index]}</th>
+    <td><span class="rbar"><span style="--w: ${(Math.abs(delta) / 27 * 100).toFixed(1)}%"></span></span><span class="rnum">${formatMetric(['percent', delta])}</span></td>
+    <td class="rnum">${formatMetric(['roas', roas])}</td></tr>`).join('');
+  return `<table class="region-table">
+    <caption>${ui.regionNote}</caption>
+    <thead><tr><th scope="col">${ui.region}</th><th scope="col">${ui.depositDelta}</th><th scope="col">${ui.regionRoas}</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+/* ---------- the process block's live diagrams ---------- */
+
+function lines(n) {
+  return Array.from({ length: n }, (_, i) => `<span class="sk" style="--sk: ${[92, 74, 84, 60, 88][i % 5]}%"></span>`).join('');
+}
+
+function processVisual(step, ui) {
+  switch (step.visual) {
+    case 'research':
+      return `<div class="pv pv-research">
+        <div class="src-stack">${['star', 'bubble', 'ad', 'bubble'].map((kind, i) => `
+          <div class="src" style="--i: ${i}"><span class="src-icon src-${kind}"></span><div class="src-lines">${lines(3)}<span class="mark"></span></div></div>`).join('')}
+        </div>
+        <div class="insights">${[ui.vObjections, ui.vLanguage, ui.vAngles].map((name, i) =>
+          `<span class="insight" style="--i: ${i}">${name}</span>`).join('')}</div>
+      </div>`;
+    case 'hooks':
+      return `<div class="pv pv-hooks">
+        <div class="angle"><b>${ui.vAngle}</b>${lines(2)}</div>
+        <svg class="links" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 0 C150 30 50 30 50 60" pathLength="100"/><path d="M150 0 L150 60" pathLength="100"/><path d="M150 0 C150 30 250 30 250 60" pathLength="100"/>
+        </svg>
+        <div class="hooks">${[1, 2, 3].map((n, i) => `<div class="hook" style="--i: ${i}"><b>${ui.vHook} ${n}</b>${lines(4)}</div>`).join('')}</div>
+        <div class="script"><b>${ui.vScript}</b>${lines(5)}</div>
+      </div>`;
+    case 'production':
+      return `<div class="pv pv-production">
+        <div class="prompt"><b>${ui.vPrompt}</b><span class="typing"><span></span></span><span class="go">↑</span></div>
+        <div class="frames">${[['withings', 1], ['new-mind-start', 3], ['withings', 3]].map(([id, n], i) =>
+          `<div class="gen" style="--i: ${i}"><img src="./assets/${id}-${n}.webp" alt="" loading="lazy" decoding="async"></div>`).join('')}</div>
+        <div class="timeline">
+          <div class="track"><span class="clip" style="--a: 0%; --w: 33%"></span><span class="clip" style="--a: 34%; --w: 31%"></span><span class="clip" style="--a: 66%; --w: 34%"></span></div>
+          <div class="track track-voice"><b>${ui.vVoice}</b><span class="wave"></span></div>
+          <div class="track track-music"><b>${ui.vMusic}</b><span class="wave"></span></div>
+          <span class="playhead"></span>
+        </div>
+      </div>`;
+    case 'testing': {
+      const winners = new Set([3, 9, 14, 20, 27, 31, 38, 44, 47, 53, 58, 62, 69, 73, 78, 84, 89, 95, 101, 106, 112, 117]);
+      return `<div class="pv pv-testing">
+        <div class="pv-head"><span>${ui.floatKicker}</span><b>${ui.winRate}</b><strong>${formatMetric(['percent', 18])} <em>${formatMetric(['ratio', 22, 120])}</em></strong></div>
+        <div class="grid120">${Array.from({ length: 120 }, (_, i) =>
+          `<i${winners.has(i) ? ' class="win"' : ''} style="--i: ${i}"></i>`).join('')}</div>
+      </div>`;
+    }
+    case 'decide': {
+      const rows = [[92, 84, 38, 'Scale'], [78, 66, 52, 'Scale'], [70, 48, 68, 'Iterate'], [52, 40, 80, 'Iterate'], [34, 22, 96, 'Kill']];
+      return `<div class="pv pv-decide" translate="no">
+        <div class="dt-row dt-head"><span></span><span>Hook rate</span><span>CTR</span><span>CPA</span><span></span></div>
+        ${rows.map(([hook, ctr, cpa, call], i) => `<div class="dt-row" style="--i: ${i}">
+          <span class="dt-ad"><i></i><span class="sk" style="--sk: ${[80, 64, 72, 58, 68][i]}%"></span></span>
+          <span class="dt-bar"><i style="--w: ${hook}%"></i></span><span class="dt-bar"><i style="--w: ${ctr}%"></i></span>
+          <span class="dt-bar dt-cpa${cpa > 60 ? ' over' : ''}"><i style="--w: ${cpa}%"></i><b></b></span>
+          <span class="call call-${call.toLowerCase()}">${call}</span></div>`).join('')}
+      </div>`;
+    }
+    default:
+      return '';
+  }
+}
+
+function agentOutput(step, ui) {
+  switch (step.visual) {
+    case 'research': return [ui.vObjections, ui.vLanguage, ui.vAngles].map((name) => `<span class="insight">${name}</span>`).join('');
+    case 'hooks': return [1, 2, 3].map((n) => `<span class="insight insight-light">${ui.vHook} ${n}</span>`).join('');
+    case 'production': return [['withings', 1], ['new-mind-start', 3], ['withings', 3]].map(([id, n]) =>
+      `<span class="out-frame"><img src="./assets/${id}-${n}.webp" alt="" loading="lazy" decoding="async"></span>`).join('');
+    case 'testing': return Array.from({ length: 6 }, (_, i) => `<span class="out-tag"><i></i><span class="sk" style="--sk: ${[70, 54, 62][i % 3]}%"></span></span>`).join('');
+    default: return ['Scale', 'Iterate', 'Kill'].map((call) => `<span class="call call-${call.toLowerCase()}" translate="no">${call}</span>`).join('');
+  }
+}
+
+function agentVisual(step, ui) {
+  const tasks = ['a', 'b', 'c'].map((letter) => ui['t' + step.key.slice(1) + letter]);
+  return `<div class="pv pv-agent">
+    <div class="agent-head"><span class="agent-dot"></span><b>${ui[step.key + 't']}</b><span class="agent-tools" translate="no">${step.agents.slice(0, 2).join(' · ')}</span></div>
+    <ol class="agent-tasks">${tasks.map((task, i) => `<li style="--i: ${i}"><span class="tick"></span>${task}</li>`).join('')}</ol>
+    <div class="agent-out out-${step.visual}">${agentOutput(step, ui)}</div>
+  </div>`;
+}
+
+function renderProcess(ui) {
+  const step = steps[activeStep];
+  const agents = processMode === 'agents';
+  const tools = agents ? step.agents : step.hand;
+  proc.innerHTML = `
+    <div class="proc-tabs" role="tablist" aria-label="${ui.processTitle}">${steps.map((item, index) => `
+      <button type="button" role="tab" id="proc-tab-${index}" aria-controls="proc-panel" aria-selected="${index === activeStep}" tabindex="${index === activeStep ? 0 : -1}" data-step="${index}">
+        <span class="step-num">${String(index + 1).padStart(2, '0')}</span><span class="step-name">${ui[item.key + 't']}</span>
+      </button>`).join('')}
+    </div>
+    <div class="proc-panel" id="proc-panel" role="tabpanel" aria-labelledby="proc-tab-${activeStep}">
+      <div class="proc-copy">
+        <h3>${ui[step.key + 't']}</h3>
+        <p>${agents ? ui[step.key + 'a'] : ui[step.key + 'x']}</p>
+        <ul class="tools-list" aria-label="${ui.toolsLabel}" translate="no">${tools.map((tool) => `<li>${tool}</li>`).join('')}</ul>
+      </div>
+      <div class="proc-visual play" aria-hidden="true">${agents ? agentVisual(step, ui) : processVisual(step, ui)}</div>
+    </div>`;
+  modeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === processMode)));
+}
+
+function selectStep(index, focus) {
+  activeStep = (index + steps.length) % steps.length;
+  renderProcess(locales[language].ui);
+  if (focus) proc.querySelector(`#proc-tab-${activeStep}`).focus();
+}
+
+proc.addEventListener('click', (event) => {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) selectStep(Number(tab.dataset.step), true);
+});
+proc.addEventListener('keydown', (event) => {
+  if (!event.target.closest('[role="tab"]')) return;
+  const moves = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+  if (event.key in moves) { event.preventDefault(); selectStep(activeStep + moves[event.key], true); }
+  if (event.key === 'Home') { event.preventDefault(); selectStep(0, true); }
+  if (event.key === 'End') { event.preventDefault(); selectStep(steps.length - 1, true); }
+});
+modeButtons.forEach((button) => button.addEventListener('click', () => {
+  processMode = button.dataset.mode;
+  renderProcess(locales[language].ui);
+}));
+
+/* Case charts grow once their card is on screen. */
+const playObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add('in-view');
+}, { threshold: 0.3 });
+
+/* ---------- page ---------- */
+
+/* ---------- creative samples ---------- */
+
+const reelPlayers = new Map();
+
+function renderReel(ui) {
+  if (!reelStrip.children.length) {
+    reelStrip.innerHTML = reel.map((id, index) => `
+      <div class="reel-tile" data-reel="${index}">
+        <button type="button" class="reel-cover">
+          <img src="${reelThumbs}/${id}/thumbnail.jpg" alt="" loading="lazy" decoding="async" width="360" height="640">
+          <span class="reel-play" aria-hidden="true"></span>
+        </button>
+      </div>`).join('');
+  }
+  reelStrip.querySelectorAll('.reel-cover').forEach((button, index) => {
+    button.setAttribute('aria-label', `${ui.play} · ${ui.reelTitle} ${index + 1}`);
+  });
+  document.querySelector('#reel-prev')?.setAttribute('aria-label', ui.prevItem);
+  document.querySelector('#reel-next')?.setAttribute('aria-label', ui.nextItem);
+}
+
+function pauseOtherReels(current) {
+  reelPlayers.forEach((player, index) => { if (index !== current) player.pause(); });
+}
+
+function startReel(tile) {
+  const index = Number(tile.dataset.reel);
+  pauseOtherReels(index);
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://iframe.mediadelivery.net/embed/${reelLibrary}/${reel[index]}?autoplay=true&preload=true&responsive=true`;
+  iframe.title = tile.querySelector('.reel-cover').getAttribute('aria-label');
+  iframe.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+  iframe.allowFullscreen = true;
+  tile.replaceChildren(iframe);
+  tile.classList.add('is-playing');
+  if (window.playerjs) {
+    const player = new playerjs.Player(iframe);
+    player.on('ready', () => {
+      reelPlayers.set(index, player);
+      player.on('play', () => pauseOtherReels(index));
+    });
+  }
+}
+
+reelStrip.addEventListener('click', (event) => {
+  const tile = event.target.closest('.reel-cover')?.parentElement;
+  if (tile) startReel(tile);
+});
+
+document.querySelectorAll('[data-reel-step]').forEach((button) => button.addEventListener('click', () => {
+  const tile = reelStrip.querySelector('.reel-tile');
+  if (!tile) return;
+  const step = tile.getBoundingClientRect().width + parseFloat(getComputedStyle(reelStrip).columnGap || 0);
+  const target = (Math.round(reelStrip.scrollLeft / step) + Number(button.dataset.reelStep)) * step;
+  reelStrip.scrollTo({ left: Math.max(0, target), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+}));
+
+function renderPage() {
+  const locale = locales[language];
+  const ui = locale.ui;
+  document.documentElement.lang = language;
+  document.title = ui.role.replace(' · ', ' — ');
+  document.querySelector('meta[name="description"]').content = ui.intro;
+  document.querySelector('#site-nav').setAttribute('aria-label', ui.work + ' · ' + ui.creative);
+  document.querySelector('#stats').setAttribute('aria-label', ui.experience);
+  mediaDialog.setAttribute('aria-label', ui.media);
+  languageSelect.value = language;
+  languageSelect.setAttribute('aria-label', ui.language);
+  closeCase.setAttribute('aria-label', ui.close);
+  closeMedia.setAttribute('aria-label', ui.close);
+  mediaPrev.setAttribute('aria-label', ui.prevItem);
+  mediaNext.setAttribute('aria-label', ui.nextItem);
+  menuButton.setAttribute('aria-label', ui.menu);
+  document.querySelectorAll('[data-copy]').forEach((element) => {
+    const value = ui[element.dataset.copy];
+    if (value !== undefined) element.textContent = value;
+  });
+  document.querySelectorAll('[data-copy-alt]').forEach((element) => {
+    const value = ui[element.dataset.copyAlt];
+    if (value !== undefined) element.alt = value;
+  });
+
+  document.querySelectorAll('[data-num]').forEach((element) => {
+    element.textContent = new Intl.NumberFormat(language).format(Number(element.dataset.num));
+  });
+  caseGrid.innerHTML = cases.map((entry, index) => {
+    const [sector] = locale.cases[index];
+    const [metric, label] = cardResult(entry, ui);
+    return `
+      <a class="cs-card" id="link-${entry.id}" href="#case-${entry.id}" data-case="${entry.id}" aria-haspopup="dialog">
+        <div class="cs-top"><span class="cs-meta">${sector}</span><h3 class="cs-brand" translate="no">${entry.name}</h3></div>
+        <div class="cs-chart" aria-hidden="true">${cardChart(entry, ui)}</div>
+        <div class="cs-result">
+          <span class="cs-metric">${metric}</span><span class="cs-label">${label}</span>
+          <span class="cs-open" aria-hidden="true">→</span>
+        </div>
+      </a>`;
+  }).join('');
+
+  renderReel(ui);
+
+  renderProcess(ui);
+  document.querySelectorAll('.cs-card').forEach((element) => playObserver.observe(element));
+  if (requestedCase && caseDialog.open) openCase(requestedCase);
+}
+
+/* ---------- case sheet ---------- */
+
+function openCase(entry) {
+  requestedCase = entry;
+  const locale = locales[language];
+  const ui = locale.ui;
+  const index = cases.indexOf(entry);
+  const [sector, title, approach] = locale.cases[index];
+  const next = cases[(index + 1) % cases.length];
+  document.querySelector('#dialog-brand').textContent = entry.name;
+  caseContent.innerHTML = `
+      <header class="sheet-head">
+        <p class="case-kicker">${sector} · ${dateRange(entry.dates)}</p>
+        <h2 class="case-title" id="case-title">${title}</h2>
+        <p class="sheet-lead">${approach}</p>
+      </header>
+      <section class="sheet-block in-view">
+        <h3>${ui.results}</h3>
+        <div class="viz-grid">${entry.metrics.map((metric) => vizTile(entry, metric, ui)).join('')}</div>
+        ${renderRegions(entry, locale)}
+      </section>
+      ${entry.id === 'aesop' ? `
+      <section class="sheet-block">
+        <h3>${ui.filmsTitle}</h3>
+        <div class="films">${[1, 2].map((n) => `
+          <video class="film" controls playsinline preload="none" poster="./assets/aesop-${n}.webp" aria-label="Aesop · ${n}">
+            <source src="./assets/film/aesop-${n}.mp4" type="video/mp4">
+          </video>`).join('')}
+        </div>
+      </section>` : ''}
+      ${reports[entry.id] ? `
+      <section class="sheet-block">
+        <h3>${ui.adsTitle}</h3>
+        <button type="button" class="report" data-report aria-haspopup="dialog" aria-label="${entry.name} · ${ui.adsTitle}">
+          <span class="report-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">Ads Manager</span></span>
+          <img src="./assets/reports/${entry.id}.webp" alt="" loading="lazy" decoding="async">
+        </button>
+      </section>` : ''}
+      <a class="next-case" href="#case-${next.id}" data-case="${next.id}">
+        <span class="next-label">${ui.nextCase}</span><strong translate="no">${next.name}</strong><span class="next-arrow" aria-hidden="true">→</span>
+      </a>`;
+  if (!caseDialog.open) caseDialog.showModal();
+  caseDialog.scrollTop = 0;
+}
+
+/* ---------- creative viewer ---------- */
+
+function showMedia() {
+  const item = mediaItems[mediaIndex];
+  document.querySelector('#media-title').textContent = item.title;
+  mediaCount.textContent = `${mediaIndex + 1} / ${mediaItems.length}`;
+  mediaDialog.classList.toggle('single', mediaItems.length < 2);
+  mediaDialog.classList.toggle('is-wide', Boolean(item.wide));
+  if (item.video) {
+    const video = document.createElement('video');
+    video.src = item.video;
+    video.poster = item.src;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute('aria-label', item.label);
+    mediaContent.replaceChildren(video);
+  } else {
+    const img = document.createElement('img');
+    img.src = item.src;
+    img.alt = item.label;
+    mediaContent.replaceChildren(img);
+  }
+}
+
+function openMedia(items, index) {
+  mediaItems = items;
+  mediaIndex = index;
+  showMedia();
+  if (!mediaDialog.open) mediaDialog.showModal();
+}
+
+function stepMedia(step) {
+  if (mediaItems.length < 2) return;
+  mediaIndex = (mediaIndex + step + mediaItems.length) % mediaItems.length;
+  showMedia();
+}
+
+caseContent.addEventListener('click', (event) => {
+  if (!event.target.closest('[data-report]') || !requestedCase) return;
+  const ui = locales[language].ui;
+  openMedia([{ title: `${requestedCase.name} · ${ui.adsTitle}`, label: `${requestedCase.name} · ${ui.adsTitle}`,
+    src: `./assets/reports/${requestedCase.id}.webp`, wide: true }], 0);
+});
+/* ---------- navigation between cases ---------- */
+
+function syncHash() {
+  const entry = cases.find((candidate) => location.hash === '#case-' + candidate.id);
+  if (entry && entry !== requestedCase) {
+    returnFocus = document.querySelector('#link-' + entry.id);
+    openCase(entry);
+  } else if (!entry && caseDialog.open) {
+    caseDialog.close();
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-case]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  const entry = cases.find((candidate) => candidate.id === link.dataset.case);
+  if (caseDialog.open) {
+    history.replaceState({ portfolioCase: true }, '', link.getAttribute('href'));
+    returnFocus = document.querySelector('#link-' + entry.id);
+    openCase(entry);
+    closeCase.focus({ preventScroll: true });
+    return;
+  }
+  previousHash = location.hash;
+  returnFocus = link;
+  history.pushState({ portfolioCase: true }, '', link.getAttribute('href'));
+  openCase(entry);
+});
+
+closeCase.addEventListener('click', () => caseDialog.close());
+closeMedia.addEventListener('click', () => mediaDialog.close());
+mediaPrev.addEventListener('click', () => stepMedia(-1));
+mediaNext.addEventListener('click', () => stepMedia(1));
+mediaDialog.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') stepMedia(-1);
+  if (event.key === 'ArrowRight') stepMedia(1);
+});
+
+for (const dialog of [caseDialog, mediaDialog]) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+      dialog.close();
+    }
+  });
+}
+
+caseDialog.addEventListener('close', () => {
+  caseContent.querySelectorAll('video').forEach((video) => video.pause());
+  if (location.hash.startsWith('#case-')) {
+    const url = new URL(location.href);
+    url.hash = previousHash || '';
+    history.replaceState(null, '', url.href);
+  }
+  requestedCase = null;
+  returnFocus?.focus({ preventScroll: true });
+});
+
+mediaDialog.addEventListener('close', () => {
+  mediaContent.replaceChildren();
+  const back = caseContent.querySelector('[data-report]');
+  back?.focus({ preventScroll: true });
+});
+
+languageSelect.addEventListener('change', () => {
+  language = languageSelect.value;
+  try {
+    localStorage.setItem('barys-portfolio-language', language);
+  } catch {
+    // Translation remains available when the browser restricts storage.
+  }
+  const url = new URL(location.href);
+  url.searchParams.set('lang', language);
+  try {
+    history.replaceState(history.state, '', url.href);
+  } catch {
+    // Local file previews can prevent changes to the address.
+  }
+  renderPage();
+});
+
+window.addEventListener('hashchange', syncHash);
+window.addEventListener('popstate', syncHash);
+renderPage();
+syncHash();
+
+/* ---------- hero ---------- */
+
+const heroArt = document.querySelector('.hero-art');
+if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  heroArt.addEventListener('pointermove', (event) => {
+    const bounds = heroArt.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroArt.style.setProperty('--tilt-x', `${-y * 5}deg`);
+    heroArt.style.setProperty('--tilt-y', `${x * 5}deg`);
+    heroArt.style.setProperty('--shine-x', `${(x + 0.5) * 100}%`);
+    heroArt.style.setProperty('--shine-y', `${(y + 0.5) * 100}%`);
+  });
+  heroArt.addEventListener('pointerleave', () => {
+    for (const property of ['--tilt-x', '--tilt-y', '--shine-x', '--shine-y']) {
+      heroArt.style.removeProperty(property);
+    }
+  });
+}
+
+/* Phone menu: the nav words open as a sheet under the bar. */
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('menu-open', open);
+});
+siteNav.addEventListener('click', (event) => {
+  if (event.target.closest('a')) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+  }
+});
+addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    menuButton.focus();
+  }
+});
+
+/* One Aesop film at a time. */
+caseContent.addEventListener('play', (event) => {
+  caseContent.querySelectorAll('video').forEach((video) => { if (video !== event.target) video.pause(); });
+}, true);
