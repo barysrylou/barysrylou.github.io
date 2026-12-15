@@ -59,3 +59,25 @@ locales.ru = {
   ],
   regions: ['Северная Америка', 'Европа', 'Латинская Америка', 'Ближний Восток и Северная Африка', 'Азия', 'Африка']
 };
+
+// "6–11 figures" is an English idiom. Other languages show the same range as an amount,
+// in the same $K/$M/$B notation as the "$1M+" stat next to it.
+const revenueLabels = {
+  ru: 'Годовая выручка брендов, с которыми я работал',
+  uk: 'Річна виручка брендів, з якими я працював',
+  pl: 'Roczne przychody marek, z którymi pracowałem',
+  de: 'Jahresumsatz der Marken, mit denen ich gearbeitet habe',
+  fr: 'Chiffre d’affaires annuel des marques avec lesquelles j’ai travaillé',
+  es: 'Facturación anual de las marcas con las que trabajé',
+  pt: 'Faturação anual das marcas com que trabalhei',
+  nl: 'Jaaromzet van de merken waarmee ik werkte',
+  da: 'Årlig omsætning hos de brands, jeg har arbejdet med',
+  nb: 'Årsomsetning hos merkevarene jeg har jobbet med',
+  sv: 'Årsomsättning hos varumärkena jag har arbetat med',
+  fi: 'Asiakasbrändien vuotuinen liikevaihto'
+};
+for (const [code, label] of Object.entries(revenueLabels)) {
+  if (!locales[code]) continue;
+  locales[code].ui.figures = '$100K–$10B+';
+  locales[code].ui.statRevenue = label;
+}
