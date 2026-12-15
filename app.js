@@ -324,12 +324,12 @@ function processVisual(step, ui) {
     case 'decide': {
       const rows = [[92, 84, 38, 'Scale'], [78, 66, 52, 'Scale'], [70, 48, 68, 'Iterate'], [52, 40, 80, 'Iterate'], [34, 22, 96, 'Kill']];
       return `<div class="pv pv-decide" translate="no">
-        <div class="dt-row dt-head"><span></span><span>Hook rate</span><span>CTR</span><span>CPA</span><span></span></div>
+        <div class="dt-row dt-head"><span></span><span>${ui.decisions ? 'Хук' : 'Hook rate'}</span><span>CTR</span><span>CPA</span><span></span></div>
         ${rows.map(([hook, ctr, cpa, call], i) => `<div class="dt-row" style="--i: ${i}">
           <span class="dt-ad"><i></i><span class="sk" style="--sk: ${[80, 64, 72, 58, 68][i]}%"></span></span>
           <span class="dt-bar"><i style="--w: ${hook}%"></i></span><span class="dt-bar"><i style="--w: ${ctr}%"></i></span>
           <span class="dt-bar dt-cpa${cpa > 60 ? ' over' : ''}"><i style="--w: ${cpa}%"></i><b></b></span>
-          <span class="call call-${call.toLowerCase()}">${call}</span></div>`).join('')}
+          <span class="call call-${call.toLowerCase()}">${ui.decisions?.[call] ?? call}</span></div>`).join('')}
       </div>`;
     }
     default:
@@ -344,7 +344,7 @@ function agentOutput(step, ui) {
     case 'production': return [['withings', 1], ['new-mind-start', 3], ['withings', 3]].map(([id, n]) =>
       `<span class="out-frame"><img src="./assets/${id}-${n}.webp" alt="" loading="lazy" decoding="async"></span>`).join('');
     case 'testing': return Array.from({ length: 6 }, (_, i) => `<span class="out-tag"><i></i><span class="sk" style="--sk: ${[70, 54, 62][i % 3]}%"></span></span>`).join('');
-    default: return ['Scale', 'Iterate', 'Kill'].map((call) => `<span class="call call-${call.toLowerCase()}" translate="no">${call}</span>`).join('');
+    default: return ['Scale', 'Iterate', 'Kill'].map((call) => `<span class="call call-${call.toLowerCase()}" translate="no">${ui.decisions?.[call] ?? call}</span>`).join('');
   }
 }
 
@@ -468,6 +468,7 @@ function renderPage() {
   const locale = locales[language];
   const ui = locale.ui;
   document.documentElement.lang = language;
+  document.querySelector('.name span[translate]').textContent = language === 'ru' ? 'Борис Рылов' : 'Barys Rylou';
   document.title = ui.role.replace(' · ', ' — ');
   document.querySelector('meta[name="description"]').content = ui.intro;
   document.querySelector('#site-nav').setAttribute('aria-label', ui.work + ' · ' + ui.creative);
@@ -545,10 +546,10 @@ function openCase(entry) {
       </section>` : ''}
       ${reports[entry.id] ? `
       <section class="sheet-block">
-        <h3>${ui.adsTitle}</h3>
-        <button type="button" class="report" data-report aria-haspopup="dialog" aria-label="${entry.name} · ${ui.adsTitle}">
+        <h3>${ui.adResults}</h3>
+        <button type="button" class="report" data-report aria-haspopup="dialog" aria-label="${entry.name} · ${ui.adResults}">
           <span class="report-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">Ads Manager</span></span>
-          <img src="./assets/reports/${entry.id}.webp" alt="" loading="lazy" decoding="async">
+          <img src="./assets/reports/${entry.id}.jpeg" alt="" loading="lazy" decoding="async">
         </button>
       </section>` : ''}
       <a class="next-case" href="#case-${next.id}" data-case="${next.id}">
@@ -599,8 +600,8 @@ function stepMedia(step) {
 caseContent.addEventListener('click', (event) => {
   if (!event.target.closest('[data-report]') || !requestedCase) return;
   const ui = locales[language].ui;
-  openMedia([{ title: `${requestedCase.name} · ${ui.adsTitle}`, label: `${requestedCase.name} · ${ui.adsTitle}`,
-    src: `./assets/reports/${requestedCase.id}.webp`, wide: true }], 0);
+  openMedia([{ title: `${requestedCase.name} · ${ui.adResults}`, label: `${requestedCase.name} · ${ui.adResults}`,
+    src: `./assets/reports/${requestedCase.id}.jpeg`, wide: true }], 0);
 });
 /* ---------- navigation between cases ---------- */
 

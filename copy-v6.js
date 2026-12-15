@@ -312,3 +312,11 @@ Object.entries(v6c).forEach(([code, [title, nav]]) => {
   locales[code].ui.reelTitle = title;
   locales[code].ui.creative = nav;
 });
+
+const adResultsTitles = {
+  en: 'Creative performance', de: 'Performance der Werbemittel', fr: 'Performances des créations publicitaires',
+  es: 'Rendimiento de las creatividades', pt: 'Desempenho dos criativos', nl: 'Prestaties van advertentiecreaties',
+  da: 'Annoncematerialets resultater', nb: 'Resultater for annonsemateriell', sv: 'Resultat för annonsmaterial',
+  fi: 'Mainosaineistojen tulokset', uk: 'Результати креативів', pl: 'Wyniki kreacji reklamowych'
+};
+for (const [code, title] of Object.entries(adResultsTitles)) locales[code].ui.adResults = title;
