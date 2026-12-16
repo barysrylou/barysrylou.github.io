@@ -286,19 +286,20 @@ function processVisual(step, ui) {
   switch (step.visual) {
     case 'research':
       return `<div class="pv pv-research">
-        <div class="src-stack">${['star', 'bubble', 'ad', 'bubble'].map((kind, i) => `
-          <div class="src" style="--i: ${i}"><span class="src-icon src-${kind}"></span><div class="src-lines">${lines(3)}<span class="mark"></span></div></div>`).join('')}
+        <div class="src-stack">${[['star', ui.srcReviews, ui.q1, '★★☆☆☆'], ['bubble', ui.srcComments, ui.q2, ''], ['ad', ui.srcAds, ui.q3, '']].map(([kind, source, quote, stars], i) => `
+          <div class="src" style="--i: ${i}"><span class="src-icon src-${kind}"></span>
+            <div class="src-body"><span class="src-name">${source}${stars ? ` <em>${stars}</em>` : ''}</span><span class="src-quote"><mark style="--i: ${i}">${quote}</mark></span>${lines(1)}</div></div>`).join('')}
         </div>
         <div class="insights">${[ui.vObjections, ui.vLanguage, ui.vAngles].map((name, i) =>
           `<span class="insight" style="--i: ${i}">${name}</span>`).join('')}</div>
       </div>`;
     case 'hooks':
       return `<div class="pv pv-hooks">
-        <div class="angle"><b>${ui.vAngle}</b>${lines(2)}</div>
+        <div class="angle"><b>${ui.vAngle}</b><span class="angle-text">${ui.angleEx}</span></div>
         <svg class="links" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
           <path d="M150 0 C150 30 50 30 50 60" pathLength="100"/><path d="M150 0 L150 60" pathLength="100"/><path d="M150 0 C150 30 250 30 250 60" pathLength="100"/>
         </svg>
-        <div class="hooks">${[1, 2, 3].map((n, i) => `<div class="hook" style="--i: ${i}"><b>${ui.vHook} ${n}</b>${lines(4)}</div>`).join('')}</div>
+        <div class="hooks">${[1, 2, 3].map((n, i) => `<div class="hook" style="--i: ${i}"><b>${ui.vHook} ${n}</b><span class="hook-text">${ui['h' + n]}</span></div>`).join('')}</div>
         <div class="script"><b>${ui.vScript}</b>${lines(5)}</div>
       </div>`;
     case 'production':
@@ -324,7 +325,7 @@ function processVisual(step, ui) {
     case 'decide': {
       const rows = [[92, 84, 38, 'Scale'], [78, 66, 52, 'Scale'], [70, 48, 68, 'Iterate'], [52, 40, 80, 'Iterate'], [34, 22, 96, 'Kill']];
       return `<div class="pv pv-decide" translate="no">
-        <div class="dt-row dt-head"><span></span><span>${ui.decisions ? 'Хук' : 'Hook rate'}</span><span>CTR</span><span>CPA</span><span></span></div>
+        <div class="dt-row dt-head"><span></span><span>${ui.decisionHook ?? 'Hook rate'}</span><span>CTR</span><span>CPA</span><span></span></div>
         ${rows.map(([hook, ctr, cpa, call], i) => `<div class="dt-row" style="--i: ${i}">
           <span class="dt-ad"><i></i><span class="sk" style="--sk: ${[80, 64, 72, 58, 68][i]}%"></span></span>
           <span class="dt-bar"><i style="--w: ${hook}%"></i></span><span class="dt-bar"><i style="--w: ${ctr}%"></i></span>
@@ -710,6 +711,190 @@ if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').ma
     }
   });
 }
+
+/* My case studies, "action spiral": on a large screen the six cards sit on a slow 3D helix in a sticky stage;
+   scrolling through the section turns it, and each case comes to the front in turn. Elsewhere: the plain grid. */
+const work = document.querySelector('#work');
+const spiralNav = document.querySelector('#spiral-nav');
+const spiralQuery = matchMedia('(min-height: 540px) and (prefers-reduced-motion: no-preference)');
+let spiralOn = false, spiralTicking = false, spiralFront = -1;
+function spiralCards() { return [...caseGrid.querySelectorAll('.cs-card')]; }
+/* The glass spine in the middle: a column of glass vertebrae that twists as the cards spiral around it. */
+function addSpine() {
+  if (caseGrid.querySelector('.spine')) return;
+  const spine = document.createElement('div');
+  spine.className = 'spine';
+  spine.setAttribute('aria-hidden', 'true');
+  spine.innerHTML = '<span class="spine-beam"></span>' + Array.from({ length: 22 }, (_, i) => `<i style="--i: ${i}"></i>`).join('');
+  caseGrid.prepend(spine);
+}
+/* The spiral runs exactly while the stage is stuck under the header: from the moment it sticks to the moment it lets go. */
+const workSticky = document.querySelector('.work-sticky');
+function spiralRange() {
+  const stick = parseFloat(getComputedStyle(workSticky).top) || 0;
+  const style = getComputedStyle(work);
+  const top = work.getBoundingClientRect().top + scrollY + (parseFloat(style.paddingTop) || 0) - stick;
+  const length = work.offsetHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0) - workSticky.offsetHeight;
+  return { top, length: Math.max(1, length) };
+}
+/* Scroll budget, in card steps: five turns of the spiral, one step where the cards gather into a grid,
+   and a short hold with all six on screen. */
+const SPIRAL_GATHER = 1, SPIRAL_HOLD = 0.7;
+function spiralSteps() { return cases.length - 1 + SPIRAL_GATHER + SPIRAL_HOLD; }
+function spiralScrollTo(index) {
+  const { top, length } = spiralRange();
+  scrollTo({ top: top + length * (index / spiralSteps()), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+}
+const mix = (a, b, t) => a + (b - a) * t;
+function updateSpiral() {
+  spiralTicking = false;
+  if (!spiralOn) return;
+  const { top, length } = spiralRange();
+  const progress = Math.min(1, Math.max(0, (scrollY - top) / length));
+  const step = progress * spiralSteps();
+  const last = cases.length - 1;
+  const focus = Math.min(step, last);
+  const raw = Math.min(1, Math.max(0, (step - last) / SPIRAL_GATHER));
+  const gather = raw * raw * (3 - 2 * raw);                        // 0 = spiral, 1 = all cards in a grid
+  const narrow = innerWidth < 700;
+  const radius = narrow ? innerWidth * 0.5 : Math.min(560, innerWidth * 0.42);
+  const cards = spiralCards();
+  const heights = cards.map((card) => card.offsetHeight);
+  const cardW = Math.max(1, cards[0]?.offsetWidth || 1), cardH = Math.max(1, ...heights);
+  const stageW = caseGrid.clientWidth, stageH = caseGrid.clientHeight;
+  const fit = Math.min(1, (stageH * 0.86) / cardH);
+  const drop = Math.min(150, innerHeight * 0.17);   // each turn of the spiral goes down
+  /* the grid at the end: three columns on wide screens, two on narrow ones */
+  const cols = stageW >= 620 ? 3 : 2, rows = Math.ceil(cards.length / cols), gap = narrow ? 8 : 16;
+  const cellW = (stageW - gap * (cols - 1)) / cols, cellH = (stageH - gap * (rows - 1)) / rows;
+  const gridScale = Math.min(cellW / cardW, cellH / cardH, 1);
+  const colStep = cardW * gridScale + gap, rowStep = cardH * gridScale + gap;   // cards sit close, gaps even
+  caseGrid.style.setProperty('--spin', `${(step * 60).toFixed(2)}deg`);
+  caseGrid.style.setProperty('--flow', `${(progress * 100).toFixed(2)}%`);
+  caseGrid.style.setProperty('--gather', gather.toFixed(3));
+  cards.forEach((card, i) => {
+    const d = i - focus, angle = d * 60, far = Math.abs(d);
+    const facing = Math.cos(angle * Math.PI / 180);           // 1 in front of the spine, -1 behind it
+    const col = i % cols, row = Math.floor(i / cols);
+    const gx = (col - (cols - 1) / 2) * colStep;
+    const gy = (row - (rows - 1) / 2) * rowStep - (cardH - heights[i]) * gridScale / 2;   // tops in line
+    const x = mix(0, gx, gather), y = mix(d * drop, gy, gather), turn = angle * (1 - gather), size = mix(fit, gridScale, gather);
+    card.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateZ(${-radius}px) rotateY(${turn.toFixed(2)}deg) translateZ(${radius}px) scale(${size.toFixed(3)})`;
+    const spiralOpacity = far > 2.4 ? 0 : (facing > 0 ? Math.max(0.2, 1 - far * 0.5) : Math.max(0.1, 0.3 - far * 0.06));
+    card.style.opacity = mix(spiralOpacity, 1, gather).toFixed(3);
+    card.style.zIndex = String(Math.round(mix(50 + facing * 40 - far, 60, gather)));
+    const blur = far > 0.45 ? Math.min(4, (far - 0.45) * 2.2) * (1 - gather) : 0;
+    card.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : '';
+    card.style.pointerEvents = (far > 0.5 && gather < 0.9) ? 'none' : '';
+    if (far < 0.6 || gather > 0.5) card.classList.add('in-view');
+  });
+  const front = gather > 0.5 ? -1 : Math.round(focus);
+  if (front !== spiralFront) {
+    spiralFront = front;
+    spiralNav.querySelectorAll('button').forEach((button, i) => button.setAttribute('aria-current', String(i === front)));
+    spiralNav.querySelector('.spiral-count').textContent = front === -1 ? `${String(cases.length).padStart(2, '0')} / ${String(cases.length).padStart(2, '0')}` : `${String(front + 1).padStart(2, '0')} / ${String(cases.length).padStart(2, '0')}`;
+  }
+}
+function renderSpiralNav() {
+  spiralNav.innerHTML = `<span class="spiral-count" aria-hidden="true"></span><span class="spiral-dots">${cases.map((entry, i) =>
+    `<button type="button" data-spiral="${i}" aria-label="${entry.name}"><i></i></button>`).join('')}</span>`;
+  spiralFront = -1;
+}
+function setSpiral() {
+  spiralOn = spiralQuery.matches;
+  work.classList.toggle('spiral', spiralOn);
+  spiralNav.hidden = !spiralOn;
+  if (!spiralOn) { caseGrid.querySelector('.spine')?.remove(); spiralCards().forEach((card) => { card.removeAttribute('tabindex'); for (const p of ['transform', 'opacity', 'zIndex', 'filter', 'pointerEvents']) card.style[p] = ''; }); }
+  else { addSpine(); renderSpiralNav(); updateSpiral(); }
+}
+spiralNav.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-spiral]');
+  if (button) spiralScrollTo(Number(button.dataset.spiral));
+});
+caseGrid.addEventListener('focusin', (event) => {
+  const card = event.target.closest('.cs-card');
+  if (spiralOn && card && event.target.matches(':focus-visible')) spiralScrollTo(spiralCards().indexOf(card));
+});
+addEventListener('scroll', () => { if (spiralOn && !spiralTicking) { spiralTicking = true; requestAnimationFrame(updateSpiral); } }, { passive: true });
+addEventListener('resize', () => { if (spiralOn) updateSpiral(); });
+spiralQuery.addEventListener?.('change', setSpiral);
+languageSelect.addEventListener('change', () => requestAnimationFrame(setSpiral));
+setSpiral();
+
+/* Shrinking hero: as the page scrolls past the hero, it shrinks into a rounded card (CSS reads --hero-p). */
+const hero = document.querySelector('.hero');
+const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
+function setScrollbar() { document.documentElement.style.setProperty('--sbw', `${innerWidth - document.documentElement.clientWidth}px`); }
+let heroTicking = false;
+function updateHero() {
+  heroTicking = false;
+  const progress = motionOK.matches ? Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.9))) : 0;
+  hero.style.setProperty('--hero-p', progress.toFixed(4));
+}
+addEventListener('scroll', () => { if (!heroTicking) { heroTicking = true; requestAnimationFrame(updateHero); } }, { passive: true });
+addEventListener('resize', () => { setScrollbar(); updateHero(); });
+setScrollbar(); updateHero();
+
+/* Abstract video: a slow liquid of the site's own sage, lime and olive, drawn live with WebGL.
+   It runs only while the hero is on screen; without WebGL the glass ring image stays. */
+(function heroVideo() {
+  const canvas = document.querySelector('.hero-video');
+  const gl = canvas && canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+  if (!gl) return;
+  const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const fs = `precision mediump float;uniform vec2 r;uniform float t;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y)*1.7;float T=t*.05;
+vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T));
+vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+T*1.3),fbm(p+3.*q+vec2(8.3,2.8)-T*.8));
+float f=fbm(p+3.2*w);
+vec3 paper=vec3(.95,.965,.93),sage=vec3(.72,.81,.65),lime=vec3(.83,.93,.55),deep=vec3(.33,.42,.28);
+vec3 c=mix(paper,sage,smoothstep(.2,.72,f));
+c=mix(c,lime,smoothstep(.5,1.,length(q))*.9);
+c=mix(c,deep,smoothstep(.42,.9,w.x*f*1.8)*.7);
+float band=sin((f+w.y)*16.)*.5+.5;c+=pow(band,12.)*.3;
+c+=pow(max(0.,1.-length(uv-vec2(.72,.78))*1.5),3.)*.28;
+vec2 o=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float a=atan(o.y,o.x),d=length(o);
+float R=.45+.055*sin(3.*a+T*6.)+.04*sin(5.*a-T*4.+1.3)+.025*sin(7.*a+T*8.+2.)+.07*(fbm(vec2(cos(a),sin(a))*1.3+T*2.)-.5);
+float px=1.5/min(r.x,r.y);float al=1.-smoothstep(R-px,R+px,d);
+c+=smoothstep(R-.06,R,d)*.22;
+gl_FragColor=vec4(c*al,al);}`;
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const program = gl.createProgram();
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(program, 'a');
+  gl.enableVertexAttribArray(a);
+  gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(program, 'r'), uT = gl.getUniformLocation(program, 't');
+  const scale = Math.min(1, (devicePixelRatio || 1) * 0.6);   // soft gradients need few pixels
+  function size() {
+    const w = Math.max(1, Math.round(canvas.clientWidth * scale)), h = Math.max(1, Math.round(canvas.clientHeight * scale));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(uR, w, h);
+  }
+  const start = performance.now() - 40000;   // start mid-flow, not from a blank frame
+  let visible = true, frame = 0, last = 0;
+  function draw(now) {
+    frame = 0;
+    if (now - last > 32) { last = now; size(); gl.uniform1f(uT, (now - start) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    if (visible && motionOK.matches && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+  function play() { if (!frame) frame = requestAnimationFrame(draw); }
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) play(); }).observe(canvas);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  motionOK.addEventListener?.('change', play);
+  addEventListener('resize', play);
+  draw(performance.now());
+  canvas.closest('.hero-art').classList.add('has-video');
+})();
 
 /* Phone menu: the nav words open as a sheet under the bar. */
 menuButton.addEventListener('click', () => {

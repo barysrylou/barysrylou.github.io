@@ -16,7 +16,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/icon.png" type="image/png">
   <link rel="preload" href="./assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=20261215d">
+  <link rel="stylesheet" href="./style.css?v=20261216j">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Barys Rylou","jobTitle":"Creative Strategist","email":"mailto:bnrhome@gmail.com","sameAs":["https://www.linkedin.com/in/barys-rylou-a51581234"]}
   </script>
@@ -26,7 +26,9 @@
   <script defer src="./copy-v6.js?v=20261215b"></script>
   <script defer src="https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js"></script>
   <script defer src="./copy-ru.js?v=20261215f"></script>
-  <script defer src="./app.js?v=20261215b"></script>
+  <script defer src="./copy-v7.js?v=20261216a"></script>
+  <script defer src="./copy-final.js?v=20261216a"></script>
+  <script defer src="./app.js?v=20261216l"></script>
 </head>
 <body>
   <a class="skip" href="#work" data-copy="skip">Skip to work</a>
@@ -62,6 +64,7 @@
       <div class="hero-main">
         <div class="hero-art">
           <div class="optical-aura" aria-hidden="true"></div>
+          <div class="hero-blob" aria-hidden="true"><canvas class="hero-video"></canvas></div>
           <div class="optical-art" aria-hidden="true"><img src="./assets/optical-glass.webp" alt="" width="1100" height="1100"></div>
           <img class="portrait" src="./assets/barys-cutout.webp" width="933" height="941" alt="Barys Rylou holding a laptop" data-copy-alt="portraitAlt" fetchpriority="high">
           <div class="optical-shine" aria-hidden="true"></div>
@@ -86,11 +89,14 @@
     </section>
 
     <section class="work shell" id="work" aria-labelledby="work-title">
+      <div class="work-sticky">
       <div class="section-head">
-        <h2 id="work-title" data-copy="selected">Selected work</h2>
+        <h2 id="work-title" data-copy="selected">My case studies</h2>
         <p data-copy="workSub">The results behind each case, and how I got there.</p>
       </div>
       <div class="case-grid" id="case-grid"></div>
+      <div class="spiral-nav" id="spiral-nav" hidden></div>
+      </div>
       <noscript><p>Enable JavaScript to explore the case studies and switch languages.</p></noscript>
     </section>
 
@@ -132,7 +138,25 @@
         <article class="bring-card bring-ai">
           <h3 data-copy="b3t">AI and automation</h3>
           <p data-copy="b3x">I build AI production workflows, prompt libraries and agents that take over the repetitive work.</p>
-          <div class="flow" aria-hidden="true"><span class="flow-node">✎</span><span class="flow-line"><i></i></span><span class="flow-node flow-agent">✦</span><span class="flow-line"><i></i></span><span class="flow-node">▶</span></div>
+          <div class="ai-flow" aria-hidden="true">
+            <svg class="ai-lines" viewBox="0 0 300 130">
+              <path id="ai-in" d="M58 65 H128"/>
+              <path id="ai-o1" d="M172 65 C196 65 196 16 218 16"/><path id="ai-o2" d="M172 65 C196 65 196 48 218 48"/>
+              <path id="ai-o3" d="M172 65 C196 65 196 82 218 82"/><path id="ai-o4" d="M172 65 C196 65 196 114 218 114"/>
+              <circle r="2.6"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.4;1" calcMode="linear"><mpath href="#ai-in"/></animateMotion></circle>
+              <circle r="2.6"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.45;.8;1" calcMode="linear"><mpath href="#ai-o1"/></animateMotion></circle>
+              <circle r="2.6"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.45;.8;1" calcMode="linear"><mpath href="#ai-o2"/></animateMotion></circle>
+              <circle r="2.6"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.45;.8;1" calcMode="linear"><mpath href="#ai-o3"/></animateMotion></circle>
+              <circle r="2.6"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.45;.8;1" calcMode="linear"><mpath href="#ai-o4"/></animateMotion></circle>
+            </svg>
+            <span class="ai-in" data-copy="vBrief">Brief</span>
+            <span class="ai-agent"><i></i><span>✦</span></span>
+            <span class="ai-agent-name" data-copy="vAgent">AI agent</span>
+            <span class="ai-out" style="--y: 12.3%; --d: 0s" data-copy="c3">Scripts</span>
+            <span class="ai-out" style="--y: 36.9%; --d: .05s" data-copy="c4">Design</span>
+            <span class="ai-out" style="--y: 63.1%; --d: .1s" data-copy="c5">AI video</span>
+            <span class="ai-out" style="--y: 87.7%; --d: .15s" data-copy="c8">Analytics</span>
+          </div>
           <dl class="facts">
             <div><dt data-copy="fGenAI">Years in generative AI</dt><dd>3+</dd></div>
             <div><dt data-copy="fViews">Organic views on AI-made Shorts</dt><dd translate="no">650M+</dd></div>

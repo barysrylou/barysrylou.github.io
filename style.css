@@ -657,3 +657,117 @@ html:lang(ru) .hero-copy h1 { font-size: clamp(2rem, 5.2vw, 4.65rem); }
     margin-top: .75rem;
   }
 }
+
+/* ============ v7 (Dec 2026): shrinking hero + abstract video shape ============ */
+/* The hero sits on its own panel; app.js sets --hero-p (0 → 1) as the page scrolls past it,
+   and the whole hero shrinks into a rounded card, like an app going back to the home screen. */
+.hero { isolation: isolate; transform-origin: 50% 0; --hp: var(--hero-p, 0);
+  transform: scale(calc(1 - var(--hp) * .075)); }
+.hero::before { content: ""; position: absolute; z-index: -1; top: -.55rem; bottom: -1.7rem;
+  --edge: calc((100vw - var(--sbw, 0px)) / 2 - 50% - 14px);
+  left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge));
+  border-radius: calc(30px + var(--hp) * 26px); border: 1px solid #ffffffd0;
+  background: radial-gradient(120% 90% at 78% 30%, #e3ecd5 0%, transparent 60%), linear-gradient(170deg, #eef2e7 0%, #f5f7f1 55%, #e9efe1 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 calc(var(--hp) * 30px) calc(var(--hp) * 70px) #22361f1f; }
+
+/* abstract video: a slow liquid render (WebGL, app.js) inside a soft shape that keeps changing */
+/* the free-form outline is drawn by the shader itself (app.js), so the shape keeps changing */
+.hero-blob { position: absolute; z-index: 0; inset: 2% 3% 12% 17%; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.hero-video { display: block; width: 100%; height: 100%; }
+.hero-art.has-video .hero-blob { opacity: 1; }
+.hero-art.has-video .optical-art { display: none; }
+@media (max-width: 620px) {
+  .hero::before { --edge: calc((100vw - var(--sbw, 0px)) / 2 - 50% - 8px); top: .35rem; border-radius: calc(24px + var(--hp) * 18px); }
+  .hero { transform: scale(calc(1 - var(--hp) * .06)); }
+  .hero-blob { inset: 0 6% 4% 6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero { transform: none; }
+}
+
+/* ============ v7b: case spiral, AI-agent diagram, concrete process examples ============ */
+/* My case studies: a 3D helix in a sticky stage (app.js turns it with the scroll; large screens only) */
+.work.spiral { height: calc(100vh + 5 * 52vh); }
+.spiral .work-sticky { position: sticky; top: 74px; height: calc(100vh - 74px); display: flex; flex-direction: column; padding-top: clamp(1rem, 3vh, 2.2rem); }
+.spiral .section-head { margin-bottom: 0; }
+.spiral .case-grid { position: relative; flex: 1; display: block; perspective: 1500px; perspective-origin: 50% 45%; }
+.spiral .cs-card { position: absolute; left: 50%; top: 50%; width: min(460px, 36vw); backface-visibility: hidden;
+  transition: box-shadow .4s var(--ease-out); will-change: transform, opacity; }
+.spiral .cs-card:hover { box-shadow: inset 0 1px #fff, 0 30px 60px #344c2126; }
+.spiral-nav { display: flex; align-items: center; justify-content: center; gap: 1.1rem; padding: .6rem 0 1.2rem; }
+.spiral-count { min-width: 4.5rem; color: var(--olive); font-size: .9rem; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.spiral-dots { display: flex; gap: .15rem; }
+.spiral-dots button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+.spiral-dots i { width: 8px; height: 8px; border-radius: 999px; background: #b8c6b0; transition: width .4s var(--ease-out), background .3s; }
+.spiral-dots [aria-current="true"] i { width: 26px; background: var(--olive); }
+
+/* AI and automation: a brief goes into an agent, which sends work out to four lanes */
+.ai-flow { position: relative; margin-top: auto; aspect-ratio: 300 / 130; width: 100%; font-size: .78rem; font-weight: 620; }
+.ai-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ai-lines path { fill: none; stroke: #c3d0b9; stroke-width: 1.4; stroke-dasharray: 3 4; animation: dash 1.2s linear infinite; }
+.ai-lines circle { fill: #6f9a3c; }
+@keyframes dash { to { stroke-dashoffset: -14; } }
+.ai-in, .ai-out { position: absolute; transform: translateY(-50%); padding: .38rem .6rem; border-radius: 10px; background: #fbfef7; border: 1px solid #d5dfcf; white-space: nowrap; color: #2f4729; }
+.ai-in { left: 0; top: 50%; max-width: 26%; padding-inline: .45rem; overflow: hidden; text-overflow: ellipsis; }
+.ai-out { right: 0; top: var(--y); max-width: 38%; overflow: hidden; text-overflow: ellipsis; padding-inline: .5rem; animation: lane 2.4s ease-out infinite; animation-delay: var(--d); }
+@keyframes lane { 0%, 74% { background: #fbfef7; border-color: #d5dfcf; } 82% { background: var(--lime); border-color: #b6d36d; } 100% { background: #fbfef7; border-color: #d5dfcf; } }
+.ai-agent { position: absolute; left: 50%; top: 50%; width: 15%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center;
+  border-radius: 30%; background: #202a1e; color: var(--lime); font-size: 1.1rem; animation: agent-pulse 2.4s ease-out infinite .9s; }
+@property --ring { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ai-agent i { position: absolute; inset: -5px; padding: 2px; border-radius: 34%; background: conic-gradient(from var(--ring), transparent 0 62%, #9cc44f 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ring 2.4s linear infinite; }
+@keyframes ring { to { --ring: 360deg; } }
+.ai-agent span { position: relative; z-index: 1; animation: pop 2.4s ease-in-out infinite; }
+.ai-agent-name { position: absolute; left: 50%; top: 77%; transform: translateX(-50%); color: var(--olive); font-size: .72rem; white-space: nowrap; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* How I work, Research: real sources with the customer's own words highlighted */
+.src-body { position: relative; flex: 1; min-width: 0; display: grid; gap: 5px; }
+.src-name { font-size: .74rem; font-weight: 650; color: var(--olive); }
+.src-name em { font-style: normal; color: #c49a2c; letter-spacing: 1px; }
+.src-quote { font-size: .95rem; font-weight: 560; color: var(--ink); line-height: 1.3; }
+.src-quote mark { color: inherit; background: linear-gradient(#d7ed9f, #d7ed9f) no-repeat 0 85% / 100% 45%; padding: 0 .1em; }
+.play .src-quote mark { animation: highlight .7s var(--ease-out) both calc(.6s + var(--i) * .35s); }
+@keyframes highlight { from { background-size: 0 45%; } }
+.pv-research .src .sk { width: 55%; }
+/* Concepts and hooks: the angle and three hooks written out */
+.angle-text { color: #f1f8e9; font-size: .95rem; font-weight: 560; line-height: 1.3; }
+.hook-text { font-size: .86rem; font-weight: 560; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-lines circle { display: none; }
+}
+
+@media (max-width: 480px) { .ai-flow { font-size: .72rem; } }
+
+/* ============ v7c: "action spiral" — glass panels spiral down around a glass spine (all screen sizes) ============ */
+.work.spiral { height: calc(100vh + 6.7 * 60vh); }
+.spiral .case-grid { perspective: 1300px; perspective-origin: 50% 40%; overflow: visible; }
+.spiral .cs-card { width: min(440px, 34vw); border-color: #ffffffd9;
+  background: linear-gradient(150deg, #f4f8eecc, #fbfdf8b3 55%, #e4edd8c2);
+  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px #fff, inset 0 0 0 1px #ffffff80, 0 30px 70px #2b44201f; }
+/* the spine: a beam of light with glass vertebrae stacked on it, twisting with the scroll (--spin) */
+.spine { position: absolute; left: 50%; top: -4%; bottom: -4%; width: 160px; margin-left: -80px; z-index: 50; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; perspective: 600px;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.spine-beam { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 4px;
+  background: linear-gradient(to bottom, #9fbf6f00, #b9d98a 20%, #7f9c56 50%, #b9d98a 80%, #9fbf6f00) 0 var(--flow, 0%) / 100% 200%;
+  box-shadow: 0 0 16px 4px #c5e07fa0, 0 0 46px 12px #d7ed9f80; }
+.spine i { position: relative; display: block; width: calc(86px + 12px * sin(var(--i) * 0.7rad)); height: 26px; border-radius: 42%;
+  transform: rotateX(58deg) rotateZ(calc(var(--spin, 0deg) * 2 + var(--i) * 24deg));
+  background: linear-gradient(90deg, #ffffffee, #d7ed9f 30%, #8fb35a 52%, #d7ed9f 72%, #ffffffee);
+  border: 1px solid #ffffff; box-shadow: 0 0 0 1px #7f9c5640, 0 6px 16px #5a7a3a40, 0 0 22px #c5e07fb0, inset 0 0 8px #ffffff; }
+.spine i:nth-child(odd) { width: calc(70px + 10px * sin(var(--i) * 0.7rad)); }
+@media (max-width: 699px) {
+  .spiral .cs-card { width: min(330px, 80vw); }
+  .spine { width: 90px; margin-left: -45px; }
+  .spine i, .spine i:nth-child(odd) { width: 58px; height: 18px; }
+  .spiral .work-sticky { top: 61px; height: calc(100vh - 61px); }
+  .spiral .section-head { margin-bottom: 0; }
+}
+@supports not (width: calc(1px * sin(1rad))) { .spine i { width: 70px; } }
+
+/* the spine fades out while the cards gather into the grid */
+.spiral .spine { opacity: calc(1 - var(--gather, 0)); }
+.spiral-dots [aria-current="true"] i { transition: width .4s var(--ease-out), background .3s; }
