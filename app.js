@@ -750,10 +750,20 @@ function spiralScrollTo(index) {
   scrollTo({ top: top + length * (index / spiralSteps()), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
 }
 const mix = (a, b, t) => a + (b - a) * t;
+/* Sizes are read once and on resize, never inside the scroll frame: reading layout right after writing
+   transforms forces the browser to lay the page out again on every frame. */
+let geo = null;
+function measureSpiral() {
+  const cards = spiralCards();
+  const heights = cards.map((card) => card.offsetHeight);
+  geo = { ...spiralRange(), cards, heights, cardW: Math.max(1, cards[0]?.offsetWidth || 1), cardH: Math.max(1, ...heights),
+    stageW: caseGrid.clientWidth, stageH: caseGrid.clientHeight, vw: innerWidth, vh: innerHeight };
+}
 function updateSpiral() {
   spiralTicking = false;
   if (!spiralOn) return;
-  const { top, length } = spiralRange();
+  if (!geo) measureSpiral();
+  const { top, length, cards, heights, cardW, cardH, stageW, stageH } = geo;
   const progress = Math.min(1, Math.max(0, (scrollY - top) / length));
   const step = progress * spiralSteps();
   spiralStep = step;
@@ -761,22 +771,16 @@ function updateSpiral() {
   const focus = Math.min(step, last);
   const raw = Math.min(1, Math.max(0, (step - last) / SPIRAL_GATHER));
   const gather = raw * raw * (3 - 2 * raw);                        // 0 = spiral, 1 = all cards in a grid
-  const narrow = innerWidth < 700;
-  const radius = narrow ? innerWidth * 0.5 : Math.min(560, innerWidth * 0.42);
-  const cards = spiralCards();
-  const heights = cards.map((card) => card.offsetHeight);
-  const cardW = Math.max(1, cards[0]?.offsetWidth || 1), cardH = Math.max(1, ...heights);
-  const stageW = caseGrid.clientWidth, stageH = caseGrid.clientHeight;
+  const narrow = geo.vw < 700;
+  const radius = narrow ? geo.vw * 0.5 : Math.min(560, geo.vw * 0.42);
   const fit = Math.min(1, (stageH * 0.86) / cardH);
-  const drop = Math.min(150, innerHeight * 0.17);   // each turn of the spiral goes down
+  const drop = Math.min(150, geo.vh * 0.17);   // each turn of the spiral goes down
   /* the grid at the end: three columns on wide screens, two on narrow ones */
   const cols = stageW >= 620 ? 3 : 2, rows = Math.ceil(cards.length / cols), gap = narrow ? 8 : 16;
   const cellW = (stageW - gap * (cols - 1)) / cols, cellH = (stageH - gap * (rows - 1)) / rows;
   const gridScale = Math.min(cellW / cardW, cellH / cardH, 1);
   const colStep = cardW * gridScale + gap, rowStep = cardH * gridScale + gap;   // cards sit close, gaps even
-  caseGrid.style.setProperty('--spin', `${(step * 60).toFixed(2)}deg`);
-  caseGrid.style.setProperty('--flow', `${(progress * 100).toFixed(2)}%`);
-  caseGrid.style.setProperty('--gather', gather.toFixed(3));
+      caseGrid.style.setProperty('--gather', gather.toFixed(3));
   cards.forEach((card, i) => {
     const d = i - focus, angle = d * 60, far = Math.abs(d);
     const facing = Math.cos(angle * Math.PI / 180);           // 1 in front of the spine, -1 behind it
@@ -788,8 +792,6 @@ function updateSpiral() {
     const spiralOpacity = far > 2.4 ? 0 : (facing > 0 ? Math.max(0.2, 1 - far * 0.5) : Math.max(0.1, 0.3 - far * 0.06));
     card.style.opacity = mix(spiralOpacity, 1, gather).toFixed(3);
     card.style.zIndex = String(Math.round(mix(50 + facing * 40 - far, 60, gather)));
-    const blur = far > 0.45 ? Math.min(4, (far - 0.45) * 2.2) * (1 - gather) : 0;
-    card.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : '';
     card.style.pointerEvents = (far > 0.5 && gather < 0.9) ? 'none' : '';
     if (far < 0.6 || gather > 0.5) card.classList.add('in-view');
   });
@@ -810,7 +812,7 @@ function setSpiral() {
   work.classList.toggle('spiral', spiralOn);
   spiralNav.hidden = !spiralOn;
   if (!spiralOn) { spine?.remove(); spiralCards().forEach((card) => { card.removeAttribute('tabindex'); for (const p of ['transform', 'opacity', 'zIndex', 'filter', 'pointerEvents']) card.style[p] = ''; }); }
-  else { addSpine(); renderSpiralNav(); updateSpiral(); }
+  else { addSpine(); renderSpiralNav(); geo = null; updateSpiral(); }
 }
 spiralNav.addEventListener('click', (event) => {
   const button = event.target.closest('[data-spiral]');
@@ -821,7 +823,8 @@ caseGrid.addEventListener('focusin', (event) => {
   if (spiralOn && card && event.target.matches(':focus-visible')) spiralScrollTo(spiralCards().indexOf(card));
 });
 addEventListener('scroll', () => { if (spiralOn && !spiralTicking) { spiralTicking = true; requestAnimationFrame(updateSpiral); } }, { passive: true });
-addEventListener('resize', () => { if (spiralOn) updateSpiral(); });
+addEventListener('resize', () => { if (spiralOn) { geo = null; updateSpiral(); } });
+document.fonts?.ready.then(() => { if (spiralOn) { geo = null; updateSpiral(); } });
 spiralQuery.addEventListener?.('change', setSpiral);
 languageSelect.addEventListener('change', () => requestAnimationFrame(setSpiral));
 setSpiral();
@@ -831,13 +834,15 @@ const hero = document.querySelector('.hero');
 const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
 function setScrollbar() { document.documentElement.style.setProperty('--sbw', `${innerWidth - document.documentElement.clientWidth}px`); }
 let heroTicking = false;
+let heroH = hero.offsetHeight, heroP = '';
 function updateHero() {
   heroTicking = false;
-  const progress = motionOK.matches ? Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.9))) : 0;
-  hero.style.setProperty('--hero-p', progress.toFixed(4));
+  const progress = motionOK.matches ? Math.min(1, Math.max(0, scrollY / (heroH * 0.9))) : 0;
+  const value = progress.toFixed(4);
+  if (value !== heroP) { heroP = value; hero.style.setProperty('--hero-p', value); }   // nothing to write once the hero is past
 }
 addEventListener('scroll', () => { if (!heroTicking) { heroTicking = true; requestAnimationFrame(updateHero); } }, { passive: true });
-addEventListener('resize', () => { setScrollbar(); updateHero(); });
+addEventListener('resize', () => { setScrollbar(); heroH = hero.offsetHeight; updateHero(); });
 setScrollbar(); updateHero();
 
 /* Liquid: a slow flow of the site's own sage, lime and olive, drawn live with WebGL. mode 0 = the hero's free-form
@@ -888,7 +893,7 @@ gl_FragColor=vec4(c*al,al);}`;
   gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
   const uR = gl.getUniformLocation(program, 'r'), uT = gl.getUniformLocation(program, 't'), uS = gl.getUniformLocation(program, 's');
   gl.uniform1f(gl.getUniformLocation(program, 'm'), mode);
-  const scale = Math.min(1, (devicePixelRatio || 1) * 0.6);   // soft gradients need few pixels
+  const scale = Math.min(1, (devicePixelRatio || 1) * (mode ? 0.35 : 0.6));   // soft gradients need few pixels
   function size() {
     const w = Math.max(1, Math.round(canvas.clientWidth * scale)), h = Math.max(1, Math.round(canvas.clientHeight * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }

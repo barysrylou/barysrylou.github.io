@@ -805,3 +805,12 @@ html:lang(ru) .hero-copy h1 { font-size: clamp(2rem, 5.2vw, 4.65rem); }
 @media (prefers-reduced-transparency: reduce) {
   .cs-card, .spiral .cs-card { background: #f6f9f1; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* v7e: speed. Moving cards get no backdrop blur (re-blurring the live liquid behind six moving 3D panels each frame
+   is what made scrolling stutter); a denser glass fill keeps them readable, the rim and sheen keep the glass look. */
+.spiral .cs-card { backdrop-filter: none; -webkit-backdrop-filter: none;
+  background: linear-gradient(150deg, #ffffffe0, #f6faefc7 48%, #ebf2e0d6); }
+.spine { -webkit-mask-image: none; mask-image: none; }
+/* the title stays above a card that rises behind it */
+.spiral .section-head { position: relative; z-index: 2; }
+.spiral .case-grid { z-index: 1; }
