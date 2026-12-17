@@ -17,7 +17,7 @@ en: {
     'FinTech · EdTech|Scaling acquisition across six regions|I led a 50-person creative team and personally hired 16 people. Working with paid media, I organized testing around each market’s first-deposit CPA target. Twenty-two of 120 concepts met their targets.',
     'Mobile apps · Privacy tech|Lowering install costs as spend grew|I wrote and produced ads built around recognizable VPN use cases. We assessed install cost alongside 30-day subscription ROAS to capture what happened after the install.',
     'Wellness · DTC subscriptions|Lowering the cost of a paid subscription|I built ads around specific audience needs and carried the same benefit into the landing page. From January to June, acquisition cost fell as spend and 30-day ROAS increased.',
-    'EdTech · UGC|Building a creator pipeline for course acquisition|I wrote concepts and scripts, directed 40–60 UGC creators, and edited the ads. I evaluated creative against qualified-lead cost and course sales.',
+    'EdTech · UGC|Building a creator pipeline for course acquisition|I wrote concepts and scripts, directed 60 UGC creators, and edited the ads. I evaluated creative against qualified-lead cost and course sales.',
     'Beauty · AI production|Two AI product films for Instagram|I took both films from storyboard to final edit. One used illustration and the other used a photorealistic treatment. Both outperformed the brand’s typical organic views.'
   ],
   regions: 'North America|Europe|Latin America|Middle East & North Africa|Asia|Africa'
@@ -29,7 +29,7 @@ de: {
     'FinTech · EdTech|Akquise in sechs Regionen skalieren|Ich leitete ein Kreativteam mit 50 Mitarbeitenden und stellte 16 selbst ein. Gemeinsam mit dem Paid-Media-Team richtete ich Tests auf den Ziel-CPA pro Ersteinzahlung des jeweiligen Marktes aus. 22 von 120 Konzepten erreichten ihr Ziel.',
     'Mobile Apps · Datenschutz|Geringere Installationskosten bei steigenden Ausgaben|Ich entwickelte Ads für konkrete VPN-Anwendungsfälle und bewertete die Installationskosten zusammen mit dem 30-Tage-ROAS für Abos.',
     'Wellness · DTC-Abos|Die Kosten pro bezahltem Abo senken|Ich griff konkrete Bedürfnisse auf und führte denselben Nutzen auf der Landingpage weiter. Von Januar bis Juni sanken die Akquisekosten, während Ausgaben und 30-Tage-ROAS stiegen.',
-    'EdTech · UGC|Ein Creator-Netzwerk für die Kursakquise aufbauen|Ich entwickelte Konzepte und Skripte, leitete 40–60 UGC-Creator an und schnitt die Anzeigen. Als Kriterien dienten die Kosten pro qualifiziertem Lead und die Kursverkäufe.',
+    'EdTech · UGC|Ein Creator-Netzwerk für die Kursakquise aufbauen|Ich entwickelte Konzepte und Skripte, leitete 60 UGC-Creator an und schnitt die Anzeigen. Als Kriterien dienten die Kosten pro qualifiziertem Lead und die Kursverkäufe.',
     'Beauty · KI-Produktion|Zwei KI-Produktfilme für Instagram|Ich produzierte beide Filme vom Storyboard bis zum Schnitt. Eine Version war illustriert, die andere fotorealistisch. Beide lagen über den üblichen organischen Aufrufen der Marke.'
   ],
   regions: 'Nordamerika|Europa|Lateinamerika|Nahost und Nordafrika|Asien|Afrika'
@@ -41,7 +41,7 @@ fr: {
     'FinTech · EdTech|Développer l’acquisition dans six régions|J’ai piloté une équipe créative de 50 personnes et recruté directement 16 d’entre elles. Avec l’équipe média, j’ai organisé des tests selon le CPA du premier dépôt visé par marché. 22 concepts sur 120 ont atteint leur objectif.',
     'Applications mobiles · Confidentialité|Réduire le coût par installation avec un budget en hausse|J’ai créé des publicités autour de situations concrètes d’utilisation du VPN. Nous avons suivi le coût par installation et le ROAS des abonnements à 30 jours.',
     'Bien-être · Abonnements DTC|Réduire le coût d’un abonnement payant|J’ai construit les publicités autour de besoins concrets et repris le même bénéfice sur la page de destination. De janvier à juin, le coût d’acquisition a baissé tandis que les dépenses et le ROAS à 30 jours ont augmenté.',
-    'EdTech · UGC|Structurer la production UGC pour vendre des formations|J’ai conçu les concepts et les scripts, dirigé 40 à 60 créateurs UGC et monté les publicités. J’ai suivi le coût du prospect qualifié et les ventes de formations.',
+    'EdTech · UGC|Structurer la production UGC pour vendre des formations|J’ai conçu les concepts et les scripts, dirigé 60 créateurs UGC et monté les publicités. J’ai suivi le coût du prospect qualifié et les ventes de formations.',
     'Beauté · Production IA|Deux films produits avec l’IA pour Instagram|J’ai créé les deux films du storyboard au montage. L’un était illustré et l’autre photoréaliste. Tous deux ont dépassé le niveau habituel de vues organiques de la marque.'
   ],
   regions: 'Amérique du Nord|Europe|Amérique latine|Moyen-Orient et Afrique du Nord|Asie|Afrique'
@@ -53,7 +53,7 @@ es: {
     'FinTech · EdTech|Ampliar la captación en seis regiones|Lideré un equipo de 50 personas y contraté directamente a 16. Con el equipo de medios, organicé las pruebas según el CPA objetivo del primer depósito de cada mercado. 22 de 120 conceptos cumplieron su objetivo.',
     'Apps móviles · Privacidad|Reducir el coste por instalación con más inversión|Creé anuncios centrados en situaciones concretas de uso de la VPN. Evaluamos el coste por instalación junto con el ROAS de suscripciones a 30 días.',
     'Bienestar · Suscripciones DTC|Reducir el coste por suscripción de pago|Creé anuncios sobre necesidades concretas y mantuve el mismo beneficio en la página de destino. De enero a junio, bajó el coste de captación mientras crecían la inversión y el ROAS a 30 días.',
-    'EdTech · UGC|Organizar la producción con creadores para captar alumnos|Desarrollé conceptos y guiones, dirigí a 40–60 creadores UGC y edité los anuncios. Evalué las piezas por el coste de los leads cualificados y las ventas de cursos.',
+    'EdTech · UGC|Organizar la producción con creadores para captar alumnos|Desarrollé conceptos y guiones, dirigí a 60 creadores UGC y edité los anuncios. Evalué las piezas por el coste de los leads cualificados y las ventas de cursos.',
     'Belleza · Producción con IA|Dos vídeos de producto con IA para Instagram|Produje ambos vídeos desde el storyboard hasta el montaje final. Uno fue ilustrado y el otro fotorrealista. Ambos superaron las visualizaciones orgánicas habituales de la marca.'
   ],
   regions: 'Norteamérica|Europa|Latinoamérica|Oriente Medio y Norte de África|Asia|África'
@@ -65,7 +65,7 @@ pt: {
     'FinTech · EdTech|Escalar a aquisição em seis regiões|Liderei uma equipa criativa de 50 pessoas e contratei diretamente 16. Com a equipa de media, organizei testes segundo o CPA-alvo do primeiro depósito em cada mercado. 22 dos 120 conceitos cumpriram o objetivo.',
     'Apps móveis · Privacidade|Reduzir o custo por instalação com mais investimento|Criei anúncios centrados em situações concretas de utilização da VPN. Avaliámos o custo por instalação em conjunto com o ROAS de subscrições a 30 dias.',
     'Bem-estar · Subscrições DTC|Reduzir o custo por subscrição paga|Criei anúncios para necessidades específicas e mantive o mesmo benefício na página de destino. De janeiro a junho, o custo de aquisição baixou enquanto o investimento e o ROAS a 30 dias aumentaram.',
-    'EdTech · UGC|Organizar a produção com criadores para captar alunos|Desenvolvi conceitos e guiões, dirigi 40 a 60 criadores de UGC e editei os anúncios. Avaliei o custo por lead qualificado e as vendas de cursos.',
+    'EdTech · UGC|Organizar a produção com criadores para captar alunos|Desenvolvi conceitos e guiões, dirigi 60 criadores de UGC e editei os anúncios. Avaliei o custo por lead qualificado e as vendas de cursos.',
     'Beleza · Produção com IA|Dois filmes de produto com IA para Instagram|Produzi ambos os filmes do storyboard à montagem final. Um era ilustrado e o outro fotorrealista. Ambos superaram as visualizações orgânicas habituais da marca.'
   ],
   regions: 'América do Norte|Europa|América Latina|Médio Oriente e Norte de África|Ásia|África'
@@ -77,7 +77,7 @@ nl: {
     'FinTech · EdTech|Acquisitie opschalen in zes regio’s|Ik leidde een team van 50 mensen en nam er zelf 16 aan. Met het mediateam testte ik tegen de doel-CPA voor de eerste storting per markt. 22 van 120 concepten haalden hun doel.',
     'Mobiele apps · Privacytechnologie|Lagere installatiekosten bij hogere uitgaven|Ik maakte advertenties voor herkenbare VPN-situaties. We beoordeelden installatiekosten samen met de 30-daagse ROAS op abonnementen.',
     'Wellness · DTC-abonnementen|Lagere kosten per betaald abonnement|Ik baseerde advertenties op concrete behoeften en zette hetzelfde voordeel op de landingspagina. Van januari tot juni daalden de acquisitiekosten terwijl de uitgaven en ROAS stegen.',
-    'EdTech · UGC|Een creatorproces opzetten voor cursusacquisitie|Ik ontwikkelde concepten en scripts, regisseerde 40 tot 60 UGC-creators en monteerde de advertenties. Ik beoordeelde de kosten per gekwalificeerde lead en de cursusverkopen.',
+    'EdTech · UGC|Een creatorproces opzetten voor cursusacquisitie|Ik ontwikkelde concepten en scripts, regisseerde 60 UGC-creators en monteerde de advertenties. Ik beoordeelde de kosten per gekwalificeerde lead en de cursusverkopen.',
     'Beauty · AI-productie|Twee AI-productfilms voor Instagram|Ik produceerde beide films van storyboard tot montage. De ene was geïllustreerd, de andere fotorealistisch. Beide kregen meer organische weergaven dan gebruikelijk voor het merk.'
   ],
   regions: 'Noord-Amerika|Europa|Latijns-Amerika|Midden-Oosten en Noord-Afrika|Azië|Afrika'
@@ -89,7 +89,7 @@ da: {
     'FinTech · EdTech|Skalering af kundeanskaffelse i seks regioner|Jeg ledede et kreativt team på 50 og ansatte selv 16. Med medieteamet testede jeg mod hvert markeds CPA-mål for første indbetaling. 22 af 120 koncepter nåede målet.',
     'Mobilapps · Privatliv|Lavere installationspris ved stigende budget|Jeg udviklede annoncer ud fra genkendelige VPN-situationer. Vi fulgte prisen pr. installation sammen med 30-dages ROAS for abonnementer.',
     'Wellness · DTC-abonnementer|Lavere pris pr. betalt abonnement|Jeg byggede annoncer omkring konkrete behov og videreførte fordelen på landingssiden. Fra januar til juni faldt anskaffelsesprisen, mens udgifter og 30-dages ROAS steg.',
-    'EdTech · UGC|En creator-proces til kursussalg|Jeg udviklede koncepter og manuskripter, instruerede 40–60 UGC-creators og klippede annoncerne. Jeg vurderede dem på pris pr. kvalificeret lead og kursussalg.',
+    'EdTech · UGC|En creator-proces til kursussalg|Jeg udviklede koncepter og manuskripter, instruerede 60 UGC-creators og klippede annoncerne. Jeg vurderede dem på pris pr. kvalificeret lead og kursussalg.',
     'Skønhed · AI-produktion|To AI-produktfilm til Instagram|Jeg producerede begge film fra storyboard til klipning. Den ene var illustreret, den anden fotorealistisk. Begge lå over brandets normale organiske visninger.'
   ],
   regions: 'Nordamerika|Europa|Latinamerika|Mellemøsten og Nordafrika|Asien|Afrika'
@@ -101,7 +101,7 @@ nb: {
     'FinTech · EdTech|Skalere kundeanskaffelsen i seks regioner|Jeg ledet et kreativt team på 50 og ansatte selv 16. Med medieteamet testet jeg mot CPA-målet for første innskudd i hvert marked. 22 av 120 konsepter nådde målet.',
     'Mobilapper · Personvern|Lavere installasjonskostnad med høyere budsjett|Jeg bygget annonser rundt gjenkjennelige VPN-situasjoner. Vi fulgte installasjonskostnaden sammen med 30-dagers ROAS fra abonnementer.',
     'Velvære · DTC-abonnementer|Lavere kostnad per betalt abonnement|Jeg bygget annonser rundt konkrete behov og videreførte samme fordel på landingssiden. Fra januar til juni sank anskaffelseskostnaden mens utgiftene og 30-dagers ROAS steg.',
-    'EdTech · UGC|Bygge en innholdsprosess for å selge kurs|Jeg utviklet konsepter og manus, regisserte 40–60 UGC-skapere og klippet annonsene. Jeg vurderte dem ut fra kostnad per kvalifisert lead og kurssalg.',
+    'EdTech · UGC|Bygge en innholdsprosess for å selge kurs|Jeg utviklet konsepter og manus, regisserte 60 UGC-skapere og klippet annonsene. Jeg vurderte dem ut fra kostnad per kvalifisert lead og kurssalg.',
     'Skjønnhet · KI-produksjon|To KI-produktfilmer for Instagram|Jeg produserte begge filmene fra storyboard til sluttklipp. Den ene var illustrert, den andre fotorealistisk. Begge fikk flere organiske visninger enn vanlig for merket.'
   ],
   regions: 'Nord-Amerika|Europa|Latin-Amerika|Midtøsten og Nord-Afrika|Asia|Afrika'
@@ -113,7 +113,7 @@ sv: {
     'FinTech · EdTech|Skala upp kundanskaffningen i sex regioner|Jag ledde ett team på 50 och anställde 16 personer själv. Med medieteamet testade jag mot varje marknads CPA-mål för den första insättningen. 22 av 120 koncept nådde målet.',
     'Mobilappar · Integritet|Lägre installationskostnad när budgeten växte|Jag gjorde annonser kring igenkännbara VPN-situationer. Vi följde kostnaden per installation tillsammans med 30-dagars ROAS för prenumerationer.',
     'Wellness · DTC-prenumerationer|Lägre kostnad per betald prenumeration|Jag byggde annonser runt konkreta behov och lyfte samma fördel på landningssidan. Från januari till juni sjönk anskaffningskostnaden medan utgifterna och ROAS ökade.',
-    'EdTech · UGC|Bygga ett produktionsteam med kreatörer för kursförsäljning|Jag tog fram koncept och manus, regisserade 40–60 UGC-kreatörer och klippte annonserna. Jag utvärderade dem utifrån kostnaden per kvalificerat lead och kursförsäljningen.',
+    'EdTech · UGC|Bygga ett produktionsteam med kreatörer för kursförsäljning|Jag tog fram koncept och manus, regisserade 60 UGC-kreatörer och klippte annonserna. Jag utvärderade dem utifrån kostnaden per kvalificerat lead och kursförsäljningen.',
     'Skönhet · AI-produktion|Två AI-produktfilmer för Instagram|Jag producerade båda filmerna från storyboard till slutklipp. Den ena var illustrerad, den andra fotorealistisk. Båda fick fler organiska visningar än vad varumärket brukar få.'
   ],
   regions: 'Nordamerika|Europa|Latinamerika|Mellanöstern och Nordafrika|Asien|Afrika'
@@ -125,7 +125,7 @@ fi: {
     'FinTech · EdTech|Asiakashankinnan skaalaus kuudella alueella|Johdin 50 hengen luovaa tiimiä ja palkkasin itse 16 henkilöä. Mediatiimin kanssa testasimme konsepteja kunkin markkinan ensimmäisen talletuksen CPA-tavoitteen mukaan. 22 konseptia 120:stä saavutti tavoitteen.',
     'Mobiilisovellukset · Tietosuoja|Pienemmät asennuskustannukset kasvavalla budjetilla|Rakensin mainokset tunnistettavien VPN-tilanteiden ympärille. Arvioimme asennuskustannusta yhdessä tilausten 30 päivän ROASin kanssa.',
     'Hyvinvointi · DTC-tilaukset|Pienempi hankintakustannus maksettua tilausta kohti|Rakensin mainokset konkreettisten tarpeiden ympärille ja toistin saman hyödyn laskeutumissivulla. Tammi–kesäkuussa hankintakustannus laski, kun kulut ja 30 päivän ROAS nousivat.',
-    'EdTech · UGC|Sisällöntuottajat mukaan kurssien asiakashankintaan|Kehitin konseptit ja käsikirjoitukset, ohjasin 40–60 UGC-sisällöntuottajaa ja editoin mainokset. Arvioin tuloksia laadukkaiden liidien hinnan ja kurssimyynnin perusteella.',
+    'EdTech · UGC|Sisällöntuottajat mukaan kurssien asiakashankintaan|Kehitin konseptit ja käsikirjoitukset, ohjasin 60 UGC-sisällöntuottajaa ja editoin mainokset. Arvioin tuloksia laadukkaiden liidien hinnan ja kurssimyynnin perusteella.',
     'Kauneus · Tekoälytuotanto|Kaksi tekoälyllä tuotettua tuotevideota Instagramiin|Tuotin molemmat videot kuvakäsikirjoituksesta editointiin. Toinen oli kuvitettu ja toinen fotorealistinen. Molemmat ylittivät brändin tyypilliset orgaaniset katselukerrat.'
   ],
   regions: 'Pohjois-Amerikka|Eurooppa|Latinalainen Amerikka|Lähi-itä ja Pohjois-Afrikka|Aasia|Afrikka'
@@ -137,7 +137,7 @@ uk: {
     'FinTech · EdTech|Масштабування залучення в шести регіонах|Керував креативною командою з 50 людей, 16 найняв особисто. З медіакомандою організував тести з урахуванням цільового CPA першого депозиту на кожному ринку. 22 зі 120 концепцій досягли цілей.',
     'Мобільні застосунки · Приватність|Зниження вартості встановлення при зростанні витрат|Створив рекламу на основі знайомих ситуацій використання VPN. Ми оцінювали вартість встановлення разом із ROAS підписок за 30 днів.',
     'Wellness · DTC-підписки|Зниження вартості платної підписки|Створив рекламу навколо конкретних потреб і переніс ту саму перевагу на лендинг. Із січня до червня вартість залучення знизилась, а витрати та ROAS за 30 днів зросли.',
-    'EdTech · UGC|Системна робота з креаторами для просування курсів|Розробив концепції та сценарії, керував роботою 40–60 UGC-креаторів і монтував рекламу. Оцінював креативи за вартістю кваліфікованого ліда й продажами курсів.',
+    'EdTech · UGC|Системна робота з креаторами для просування курсів|Розробив концепції та сценарії, керував роботою 60 UGC-креаторів і монтував рекламу. Оцінював креативи за вартістю кваліфікованого ліда й продажами курсів.',
     'Косметика · ШІ-продакшен|Два ШІ-відео про продукт для Instagram|Створив обидва відео від розкадрування до монтажу. Одне було ілюстрованим, інше фотореалістичним. Обидва перевищили типові органічні перегляди бренду.'
   ],
   regions: 'Північна Америка|Європа|Латинська Америка|Близький Схід і Північна Африка|Азія|Африка'
@@ -149,7 +149,7 @@ pl: {
     'FinTech · EdTech|Skalowanie pozyskiwania klientów w sześciu regionach|Kierowałem 50-osobowym zespołem i sam zatrudniłem 16 osób. Z zespołem mediowym testowałem koncepcje według docelowego CPA pierwszej wpłaty na każdym rynku. 22 ze 120 osiągnęły cel.',
     'Aplikacje mobilne · Prywatność|Niższy koszt instalacji przy większym budżecie|Tworzyłem reklamy oparte na rozpoznawalnych sytuacjach, w których przydaje się VPN. Analizowaliśmy koszt instalacji razem z 30-dniowym ROAS subskrypcji.',
     'Wellness · Subskrypcje DTC|Niższy koszt płatnej subskrypcji|Projektowałem reklamy wokół konkretnych potrzeb i pokazywałem tę samą korzyść na stronie docelowej. Od stycznia do czerwca koszt pozyskania spadł, a wydatki i 30-dniowy ROAS wzrosły.',
-    'EdTech · UGC|Produkcja z twórcami na potrzeby sprzedaży kursów|Opracowałem koncepcje i scenariusze, prowadziłem pracę 40–60 twórców UGC i montowałem reklamy. Oceniałem koszt kwalifikowanego leada i sprzedaż kursów.',
+    'EdTech · UGC|Produkcja z twórcami na potrzeby sprzedaży kursów|Opracowałem koncepcje i scenariusze, prowadziłem pracę 60 twórców UGC i montowałem reklamy. Oceniałem koszt kwalifikowanego leada i sprzedaż kursów.',
     'Kosmetyki · Produkcja z AI|Dwa filmy produktowe z AI na Instagram|Wyprodukowałem oba filmy od storyboardu po montaż. Jeden był ilustrowany, drugi fotorealistyczny. Oba przekroczyły typową liczbę organicznych wyświetleń marki.'
   ],
   regions: 'Ameryka Północna|Europa|Ameryka Łacińska|Bliski Wschód i Afryka Północna|Azja|Afryka'

@@ -19,7 +19,7 @@ en: {
     'Creative Strategist|Purchase ROAS rose from 2.1× to 2.6× as spend grew to $200K a month.',
     'Creative Strategist & AI Content Creator|Cost per install fell 19%, from $4.00 to $3.25.',
     'Creative Strategist|Paid-subscription CPA fell 17%, from $60 to $50.',
-    'Content Producer & Creative Strategist|Directed 40–60 UGC creators; cost per qualified lead fell 15%.',
+    'Content Producer & Creative Strategist|Directed 60 UGC creators; cost per qualified lead fell 15%.',
     'Creative Strategist & Video Editor|Ad-driven bookings rose 86%, from 218 to 405 a month.'
   ]
 },
@@ -33,7 +33,7 @@ de: {
     'Creative Strategist|Kauf-ROAS stieg von 2,1× auf 2,6×, das Budget auf 200.000 $ im Monat.',
     'Creative Strategist & KI-Content-Creator|Kosten pro Installation sanken um 19 %, von 4,00 $ auf 3,25 $.',
     'Creative Strategist|CPA pro bezahltem Abo sank um 17 %, von 60 $ auf 50 $.',
-    'Content Producer & Creative Strategist|Leitete 40–60 UGC-Creator; Kosten pro qualifiziertem Lead sanken um 15 %.',
+    'Content Producer & Creative Strategist|Leitete 60 UGC-Creator; Kosten pro qualifiziertem Lead sanken um 15 %.',
     'Creative Strategist & Videoeditor|Buchungen über Anzeigen stiegen um 86 %, von 218 auf 405 im Monat.'
   ]
 },
@@ -47,7 +47,7 @@ fr: {
     'Creative Strategist|ROAS d’achat de 2,1× à 2,6× pendant que le budget atteignait 200 k$ par mois.',
     'Creative Strategist & créateur de contenu IA|Coût par installation en baisse de 19 %, de 4,00 $ à 3,25 $.',
     'Creative Strategist|CPA par abonnement payant en baisse de 17 %, de 60 $ à 50 $.',
-    'Producteur de contenu & Creative Strategist|A dirigé 40 à 60 créateurs UGC ; coût par lead qualifié en baisse de 15 %.',
+    'Producteur de contenu & Creative Strategist|A dirigé 60 créateurs UGC ; coût par lead qualifié en baisse de 15 %.',
     'Creative Strategist & monteur vidéo|Réservations issues des publicités en hausse de 86 %, de 218 à 405 par mois.'
   ]
 },
@@ -61,7 +61,7 @@ es: {
     'Creative Strategist|El ROAS de compra subió de 2,1× a 2,6× con una inversión de 200 mil $ al mes.',
     'Creative Strategist y creador de contenido con IA|El coste por instalación bajó un 19 %, de 4,00 $ a 3,25 $.',
     'Creative Strategist|El CPA por suscripción de pago bajó un 17 %, de 60 $ a 50 $.',
-    'Productor de contenido y Creative Strategist|Dirigió a 40–60 creadores UGC; el coste por lead cualificado bajó un 15 %.',
+    'Productor de contenido y Creative Strategist|Dirigió a 60 creadores UGC; el coste por lead cualificado bajó un 15 %.',
     'Creative Strategist y editor de vídeo|Las reservas desde anuncios subieron un 86 %, de 218 a 405 al mes.'
   ]
 },
@@ -75,7 +75,7 @@ pt: {
     'Creative Strategist|ROAS de compra subiu de 2,1× para 2,6× com investimento de 200 mil $ por mês.',
     'Creative Strategist e criador de conteúdo com IA|Custo por instalação caiu 19%, de 4,00 $ para 3,25 $.',
     'Creative Strategist|CPA por subscrição paga caiu 17%, de 60 $ para 50 $.',
-    'Produtor de conteúdo e Creative Strategist|Dirigiu 40–60 criadores de UGC; custo por lead qualificado caiu 15%.',
+    'Produtor de conteúdo e Creative Strategist|Dirigiu 60 criadores de UGC; custo por lead qualificado caiu 15%.',
     'Creative Strategist e editor de vídeo|Marcações vindas de anúncios subiram 86%, de 218 para 405 por mês.'
   ]
 },
@@ -89,7 +89,7 @@ nl: {
     'Creative Strategist|Aankoop-ROAS steeg van 2,1× naar 2,6× terwijl het budget groeide tot $200K per maand.',
     'Creative Strategist & AI-contentmaker|Kosten per installatie daalden 19%, van $4,00 naar $3,25.',
     'Creative Strategist|CPA per betaald abonnement daalde 17%, van $60 naar $50.',
-    'Contentproducent & Creative Strategist|Regisseerde 40–60 UGC-makers; kosten per gekwalificeerde lead daalden 15%.',
+    'Contentproducent & Creative Strategist|Regisseerde 60 UGC-makers; kosten per gekwalificeerde lead daalden 15%.',
     'Creative Strategist & video-editor|Boekingen via advertenties stegen 86%, van 218 naar 405 per maand.'
   ]
 },
@@ -103,7 +103,7 @@ da: {
     'Creative Strategist|Købs-ROAS steg fra 2,1× til 2,6×, mens budgettet voksede til 200.000 $ om måneden.',
     'Creative Strategist & AI-indholdsskaber|Pris pr. installation faldt 19 %, fra 4,00 $ til 3,25 $.',
     'Creative Strategist|CPA pr. betalt abonnement faldt 17 %, fra 60 $ til 50 $.',
-    'Indholdsproducent & Creative Strategist|Instruerede 40–60 UGC-skabere; pris pr. kvalificeret lead faldt 15 %.',
+    'Indholdsproducent & Creative Strategist|Instruerede 60 UGC-skabere; pris pr. kvalificeret lead faldt 15 %.',
     'Creative Strategist & videoredigerer|Bookinger fra annoncer steg 86 %, fra 218 til 405 om måneden.'
   ]
 },
@@ -117,7 +117,7 @@ nb: {
     'Creative Strategist|Kjøps-ROAS steg fra 2,1× til 2,6× mens budsjettet vokste til 200 000 $ i måneden.',
     'Creative Strategist og AI-innholdsskaper|Kostnad per installasjon falt 19 %, fra 4,00 $ til 3,25 $.',
     'Creative Strategist|CPA per betalt abonnement falt 17 %, fra 60 $ til 50 $.',
-    'Innholdsprodusent og Creative Strategist|Regisserte 40–60 UGC-skapere; kostnad per kvalifisert lead falt 15 %.',
+    'Innholdsprodusent og Creative Strategist|Regisserte 60 UGC-skapere; kostnad per kvalifisert lead falt 15 %.',
     'Creative Strategist og videoredigerer|Bestillinger fra annonser økte 86 %, fra 218 til 405 i måneden.'
   ]
 },
@@ -131,7 +131,7 @@ sv: {
     'Creative Strategist|Köp-ROAS steg från 2,1× till 2,6× medan budgeten växte till 200 000 $ i månaden.',
     'Creative Strategist och AI-innehållsskapare|Kostnad per installation sjönk 19 %, från 4,00 $ till 3,25 $.',
     'Creative Strategist|CPA per betald prenumeration sjönk 17 %, från 60 $ till 50 $.',
-    'Innehållsproducent och Creative Strategist|Regisserade 40–60 UGC-skapare; kostnad per kvalificerad lead sjönk 15 %.',
+    'Innehållsproducent och Creative Strategist|Regisserade 60 UGC-skapare; kostnad per kvalificerad lead sjönk 15 %.',
     'Creative Strategist och videoredigerare|Bokningar från annonser ökade 86 %, från 218 till 405 i månaden.'
   ]
 },
@@ -145,7 +145,7 @@ fi: {
     'Creative Strategist|Ostojen ROAS nousi 2,1:stä 2,6:een budjetin kasvaessa 200 000 dollariin kuukaudessa.',
     'Creative Strategist ja tekoälysisällön tekijä|Asennuskohtainen hinta laski 19 %, 4,00 dollarista 3,25 dollariin.',
     'Creative Strategist|Maksullisen tilauksen CPA laski 17 %, 60 dollarista 50 dollariin.',
-    'Sisällöntuottaja ja Creative Strategist|Ohjasi 40–60 UGC-tekijää; laadukkaan liidin hinta laski 15 %.',
+    'Sisällöntuottaja ja Creative Strategist|Ohjasi 60 UGC-tekijää; laadukkaan liidin hinta laski 15 %.',
     'Creative Strategist ja videoeditoija|Mainoksista tulleet varaukset kasvoivat 86 %, 218:sta 405:een kuukaudessa.'
   ]
 },
@@ -159,7 +159,7 @@ uk: {
     'Creative Strategist|ROAS покупок зріс з 2,1× до 2,6×, а бюджет — до $200 тис. на місяць.',
     'Creative Strategist і автор AI-контенту|Вартість встановлення знизилася на 19%, з $4,00 до $3,25.',
     'Creative Strategist|CPA платної підписки знизився на 17%, з $60 до $50.',
-    'Контент-продюсер і Creative Strategist|Керував 40–60 UGC-авторами; вартість кваліфікованого ліда знизилася на 15%.',
+    'Контент-продюсер і Creative Strategist|Керував 60 UGC-авторами; вартість кваліфікованого ліда знизилася на 15%.',
     'Creative Strategist і відеомонтажер|Записи з реклами зросли на 86%, з 218 до 405 на місяць.'
   ]
 },
@@ -173,7 +173,7 @@ pl: {
     'Creative Strategist|ROAS zakupów wzrósł z 2,1× do 2,6×, a budżet do 200 tys. $ miesięcznie.',
     'Creative Strategist i twórca treści AI|Koszt instalacji spadł o 19%, z 4,00 $ do 3,25 $.',
     'Creative Strategist|CPA płatnej subskrypcji spadł o 17%, z 60 $ do 50 $.',
-    'Producent treści i Creative Strategist|Reżyserował 40–60 twórców UGC; koszt kwalifikowanego leada spadł o 15%.',
+    'Producent treści i Creative Strategist|Reżyserował 60 twórców UGC; koszt kwalifikowanego leada spadł o 15%.',
     'Creative Strategist i montażysta wideo|Rezerwacje z reklam wzrosły o 86%, z 218 do 405 miesięcznie.'
   ]
 }
