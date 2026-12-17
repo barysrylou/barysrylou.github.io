@@ -70,11 +70,31 @@ const reports = { withings: 1, starleads: 1, 'toggle-vpn': 1, 'new-mind-start': 
    until a click; then the player loads and starts, and every other player pauses (player.js protocol). */
 const reelLibrary = '767740';
 const reelThumbs = 'https://vz-49014d1d-6ad.b-cdn.net';
+/* Own covers where Bunny's thumbnail is a bad frame (assets/covers/<first 8 chars of id>.jpg). */
+const reelCovers = { '30634a8b-9cd1-475e-9c62-6938639b52cc': './assets/covers/30634a8b.jpg' };
+const reelCover = (id) => reelCovers[id] || `${reelThumbs}/${id}/thumbnail.jpg`;
 const reel = [
-  '89193459-394c-4d10-a8cd-deacf1453b03', 'f6c3813d-b7c0-4b8a-bdf1-090a525c550d', '30634a8b-9cd1-475e-9c62-6938639b52cc',
+  '89193459-394c-4d10-a8cd-deacf1453b03', '30634a8b-9cd1-475e-9c62-6938639b52cc',
   '9dddb24b-0a09-47af-9b9e-3d41ece93032', '1608c508-31e5-4ac9-a6e3-0c244ff0da0d', '475d0ea9-ef06-4a42-aa15-34ee69b4115c',
   '34f68896-21c3-4c55-99a3-30a4ae389fa6', '347502e9-55f7-4e63-815a-27ddf88d56fa', '95927784-9663-4c26-b19e-8dc5d41373d5',
   '28f2f964-1d15-43c2-b1d6-4322609fde45', 'f6c1e766-aca3-4fb3-9ede-6939aeb9e4ba'
+];
+
+/* VSLs (Bunny library 767740): id, niche and business-model keys (copy-v8.js), length in seconds. */
+const vsls = [
+  { id: 'ed7ec721-c984-40d7-b302-541b60b32b7e', niche: 'vslBeauty', model: 'modelDtc', length: 139 },
+  { id: '07012d16-cee6-49c7-94b5-4ff40543a4f6', niche: 'vslSkin', model: 'modelDtc', length: 513 },
+  { id: 'b3dde108-a983-4e38-9bce-06fb67bdadde', niche: 'vslSkin', model: 'modelDtc', length: 228 },
+  { id: 'd2654118-4b63-47fe-bc27-429e52184813', niche: 'vslIgaming', model: 'modelApp', length: 72 },
+  { id: 'a6d97e12-d92e-4abf-a6d6-b2a97903c83e', niche: 'vslSkin', model: 'modelDtc', length: 759 }
+];
+/* Static ads (assets/statics/sNN.jpg, sNN-sm.jpg): the 4:5 ones first, then the squares, so rows line up. */
+const statics = [
+  { n: 1, name: 'Constipation Relief', w: 4, h: 5 }, { n: 2, name: 'Myo Yin QiGong', w: 4, h: 5 },
+  { n: 3, name: 'Neuro Art Therapy', w: 4, h: 5 }, { n: 5, name: 'Diagnocat 360', w: 4, h: 5 },
+  { n: 4, name: 'Diagnocat 360', w: 1, h: 1 }, { n: 6, name: 'Diagnocat 360', w: 1, h: 1 },
+  { n: 7, name: 'Careerist', w: 1, h: 1 }, { n: 8, name: 'Careerist', w: 1, h: 1 },
+  { n: 9, name: 'Withings ScanWatch 2', w: 1, h: 1 }, { n: 10, name: 'Withings ScanWatch 2', w: 1, h: 1 }
 ];
 
 /* How I work: five steps, each shown two ways: by hand (tools I use) and with AI agents (what I automate). */
@@ -417,7 +437,7 @@ function renderReel(ui) {
     reelStrip.innerHTML = reel.map((id, index) => `
       <div class="reel-tile" data-reel="${index}">
         <button type="button" class="reel-cover">
-          <img src="${reelThumbs}/${id}/thumbnail.jpg" alt="" loading="lazy" decoding="async" width="360" height="640">
+          <img src="${reelCover(id)}" alt="" loading="lazy" decoding="async" width="360" height="640">
           <span class="reel-play" aria-hidden="true"></span>
         </button>
       </div>`).join('');
@@ -431,6 +451,7 @@ function renderReel(ui) {
 
 function pauseOtherReels(current) {
   reelPlayers.forEach((player, index) => { if (index !== current) player.pause(); });
+  if (current !== -1 && typeof vslPlayer !== 'undefined' && vslPlayer) vslPlayer.pause();
 }
 
 function startReel(tile) {
@@ -465,6 +486,162 @@ document.querySelectorAll('[data-reel-step]').forEach((button) => button.addEven
   reelStrip.scrollTo({ left: Math.max(0, target), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
 }));
 
+/* ---------- VSLs ---------- */
+
+const vslStage = document.querySelector('#vsl-stage');
+const vslList = document.querySelector('#vsl-list');
+let vslIndex = 0;
+let vslPlayer = null;
+const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
+function vslCover(ui) {
+  const item = vsls[vslIndex];
+  vslPlayer = null;
+  vslStage.classList.remove('is-playing');
+  vslStage.innerHTML = `
+    <button type="button" class="vsl-cover" aria-label="${ui.play} · ${ui[item.niche]} · ${clock(item.length)}">
+      <img src="${reelThumbs}/${item.id}/thumbnail.jpg" alt="" decoding="async" width="360" height="640">
+      <span class="reel-play" aria-hidden="true"></span>
+      <span class="vsl-caption"><b>${ui[item.niche]}<small>${ui[item.model]}</small></b><span>${clock(item.length)}</span></span>
+    </button>`;
+}
+
+function renderVsl(ui) {
+  vslList.innerHTML = vsls.map((item, index) => `
+    <li><button type="button" class="vsl-item${index === vslIndex ? ' is-active' : ''}" data-vsl="${index}" aria-pressed="${index === vslIndex}">
+      <span class="vsl-thumb"><img src="${reelThumbs}/${item.id}/thumbnail.jpg" alt="" loading="lazy" decoding="async" width="54" height="96"></span>
+      <span class="vsl-num">${String(index + 1).padStart(2, '0')}</span>
+      <span class="vsl-meta"><b>${ui[item.niche]}</b><span>${ui[item.model]} · ${clock(item.length)}</span></span>
+    </button></li>`).join('');
+  if (!vslStage.classList.contains('is-playing')) vslCover(ui);
+}
+
+function startVsl() {
+  pauseOtherReels(-1);
+  const item = vsls[vslIndex];
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://iframe.mediadelivery.net/embed/${reelLibrary}/${item.id}?autoplay=true&preload=true&responsive=true`;
+  iframe.title = vslStage.querySelector('.vsl-cover')?.getAttribute('aria-label') || 'VSL';
+  iframe.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+  iframe.allowFullscreen = true;
+  vslStage.replaceChildren(iframe);
+  vslStage.classList.add('is-playing');
+  if (window.playerjs) {
+    const player = new playerjs.Player(iframe);
+    player.on('ready', () => { vslPlayer = player; player.on('play', () => pauseOtherReels(-1)); });
+  }
+}
+
+vslStage.addEventListener('click', (event) => { if (event.target.closest('.vsl-cover')) startVsl(); });
+vslList.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-vsl]');
+  if (!button) return;
+  vslIndex = Number(button.dataset.vsl);
+  vslStage.classList.remove('is-playing');
+  renderVsl(locales[language].ui);
+  startVsl();
+  if (matchMedia('(max-width: 820px)').matches) vslStage.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+});
+
+/* ---------- static ads ---------- */
+
+const staticsGrid = document.querySelector('#statics-grid');
+
+function staticItems() {
+  return statics.map((item) => ({ fit: true, title: item.name, label: item.name, src: `./assets/statics/s${String(item.n).padStart(2, '0')}.jpg` }));
+}
+
+function renderStatics() {
+  staticsGrid.innerHTML = statics.map((item, index) => `
+    <button type="button" class="static-open${item.w === item.h ? ' is-square' : ''}" data-static="${index}" aria-label="${item.name}">
+      <img src="./assets/statics/s${String(item.n).padStart(2, '0')}-sm.jpg" alt="" loading="lazy" decoding="async" width="${item.w * 128}" height="${item.h * 128}">
+    </button>`).join('');
+}
+
+staticsGrid.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-static]');
+  if (button) openMedia(staticItems(), Number(button.dataset.static));
+});
+
+/* ---------- active section in the top menu ---------- */
+
+const navLinks = [...document.querySelectorAll('#site-nav a')];
+const navObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    navLinks.forEach((link) => {
+      if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+navLinks.forEach((link) => { const target = document.querySelector(link.getAttribute('href')); if (target) navObserver.observe(target); });
+
+/* ---------- creative briefs ---------- */
+
+const briefGrid = document.querySelector('#brief-grid');
+const briefDialog = document.querySelector('#brief-dialog');
+const briefContent = document.querySelector('#brief-content');
+
+const briefFact = (brief, label) => (brief.facts.find(([key]) => key === label) || [, ''])[1];
+
+function renderBriefs(ui) {
+  briefGrid.innerHTML = briefs.map((brief, index) => `
+    <article class="brief-card">
+      <div class="brief-top"><span>Brief</span><span>${String(index + 1).padStart(2, '0')} / ${String(briefs.length).padStart(2, '0')}</span></div>
+      <p class="brief-brand" translate="no">${brief.brand} · ${brief.product}</p>
+      <h3 lang="en">${brief.title}</h3>
+      <dl lang="en">
+        <div><dt>Format</dt><dd>${briefFact(brief, 'Ad type')}</dd></div>
+        <div><dt>Length</dt><dd>${briefFact(brief, 'Length')}</dd></div>
+        <div><dt>KPI</dt><dd>${briefFact(brief, 'Primary KPI')}</dd></div>
+      </dl>
+      <button type="button" class="button button-small brief-open" data-brief="${index}">${ui.readBrief}</button>
+    </article>`).join('');
+}
+
+function briefBody(text) {
+  const lines = text.split('\n');
+  if (lines.every((line) => line.startsWith('• '))) return `<ul>${lines.map((line) => `<li>${line.slice(2)}</li>`).join('')}</ul>`;
+  if (lines.length > 1) return `<ul class="brief-options">${lines.map((line) => {
+    const [head, ...rest] = line.split(': ');
+    return `<li>${rest.length ? `<b>${head}:</b> ${rest.join(': ')}` : line}</li>`;
+  }).join('')}</ul>`;
+  return `<p>${text}</p>`;
+}
+
+function openBrief(index) {
+  const b = briefs[index];
+  document.querySelector('#brief-brand').textContent = `${b.brand} · ${b.product}`;
+  const cols = ['Time', 'Scene', 'On-screen text', 'Voice / dialogue', 'Sound'];
+  const script = `<div class="brief-script"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${
+    b.script.map((row) => `<tr>${row.map((cell, i) => i ? `<td data-label="${cols[i]}">${cell}</td>` : `<th>${cell}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const hooks = `<div class="brief-hooks">${b.hooks.map(([name, visual, spoken, caption]) => `
+    <div class="brief-hook"><b>${name}</b>
+      <dl><div><dt>Visual</dt><dd>${visual}</dd></div><div><dt>Spoken</dt><dd>${spoken}</dd></div><div><dt>Caption</dt><dd>${caption}</dd></div></dl>
+    </div>`).join('')}</div>`;
+  const body = (head, text) => text === 'SCRIPT' ? script : text === 'HOOKS' ? hooks
+    : head === 'Proposition' ? `<p class="brief-angle">${text}</p>` : briefBody(text);
+  briefContent.innerHTML = `
+    <article class="brief-doc">
+      <header>
+        <p class="brief-kicker">Creative brief · <span translate="no">${b.id}</span></p>
+        <h2 id="brief-title">${b.title}</h2>
+        <dl class="brief-facts">${b.facts.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      </header>
+      ${b.sections.map(([head, text]) => `<section${text === 'SCRIPT' || text === 'HOOKS' ? ' class="is-wide"' : ''}><h3>${head}</h3>${body(head, text)}</section>`).join('')}
+    </article>`;
+  if (!briefDialog.open) briefDialog.showModal();
+  briefDialog.scrollTop = 0;
+}
+
+briefGrid.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-brief]');
+  if (button) openBrief(Number(button.dataset.brief));
+});
+document.querySelector('#close-brief').addEventListener('click', () => briefDialog.close());
+briefDialog.addEventListener('click', (event) => { if (event.target === briefDialog) briefDialog.close(); });
+
 function renderPage() {
   const locale = locales[language];
   const ui = locale.ui;
@@ -472,7 +649,7 @@ function renderPage() {
   document.querySelector('.name span[translate]').textContent = language === 'ru' ? 'Борис Рылов' : 'Barys Rylou';
   document.title = ui.role.replace(' · ', ' — ');
   document.querySelector('meta[name="description"]').content = ui.intro;
-  document.querySelector('#site-nav').setAttribute('aria-label', ui.work + ' · ' + ui.creative);
+  document.querySelector('#site-nav').setAttribute('aria-label', ui.menu);
   document.querySelector('#stats').setAttribute('aria-label', ui.experience);
   mediaDialog.setAttribute('aria-label', ui.media);
   languageSelect.value = language;
@@ -509,6 +686,10 @@ function renderPage() {
   }).join('');
 
   renderReel(ui);
+  renderVsl(ui);
+  renderStatics();
+  renderBriefs(ui);
+  document.querySelector('#close-brief').setAttribute('aria-label', ui.close);
 
   renderProcess(ui);
   document.querySelectorAll('.cs-card').forEach((element) => playObserver.observe(element));
@@ -568,6 +749,7 @@ function showMedia() {
   mediaCount.textContent = `${mediaIndex + 1} / ${mediaItems.length}`;
   mediaDialog.classList.toggle('single', mediaItems.length < 2);
   mediaDialog.classList.toggle('is-wide', Boolean(item.wide));
+  mediaDialog.classList.toggle('is-fit', Boolean(item.fit));
   if (item.video) {
     const video = document.createElement('video');
     video.src = item.video;

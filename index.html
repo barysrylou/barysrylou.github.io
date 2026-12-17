@@ -16,7 +16,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/icon.png" type="image/png">
   <link rel="preload" href="./assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=20261217c">
+  <link rel="stylesheet" href="./style.css?v=20261218c">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Barys Rylou","jobTitle":"Creative Strategist","email":"mailto:bnrhome@gmail.com","sameAs":["https://www.linkedin.com/in/barys-rylou-a51581234"]}
   </script>
@@ -28,7 +28,9 @@
   <script defer src="./copy-ru.js?v=20261217a"></script>
   <script defer src="./copy-v7.js?v=20261216a"></script>
   <script defer src="./copy-final.js?v=20261216a"></script>
-  <script defer src="./app.js?v=20261217d"></script>
+  <script defer src="./copy-v8.js?v=20261218f"></script>
+  <script defer src="./briefs.js?v=20261218b"></script>
+  <script defer src="./app.js?v=20261218d"></script>
 </head>
 <body>
   <a class="skip" href="#work" data-copy="skip">Skip to work</a>
@@ -36,9 +38,13 @@
     <div class="top-inner">
       <a class="name" href="#home"><span class="monogram" aria-hidden="true"><i></i></span><span translate="no">Barys Rylou</span></a>
       <nav aria-label="Navigation" id="site-nav">
-        <a href="#work" data-copy="work">Work</a>
-        <a href="#creative" data-copy="creative">My ads</a>
-        <a href="#process" data-copy="approachNav">Approach</a>
+        <a href="#work" data-copy="navCases">Cases</a>
+        <a href="#creative" data-copy="navVideo">Video ads</a>
+        <a href="#vsl" data-copy="navVsl">VSL</a>
+        <a href="#statics" data-copy="navStatic">Static ads</a>
+        <a href="#briefs" data-copy="navBriefs">Briefs</a>
+        <a href="#bring" data-copy="navSkills">Expertise</a>
+        <a href="#process" data-copy="navProcess">Process</a>
       </nav>
       <div class="side-nav">
         <div class="language">
@@ -109,6 +115,33 @@
         </div>
       </div>
       <div class="reel-strip" id="reel-strip"></div>
+    </section>
+
+    <section class="vsl-section shell" id="vsl" aria-labelledby="vsl-title">
+      <div class="section-head">
+        <h2 id="vsl-title" data-copy="vslTitle">Video sales letters</h2>
+        <p data-copy="vslSub">Longer ads that tell the whole story: a hook, the problem, proof and the offer.</p>
+      </div>
+      <div class="vsl">
+        <div class="vsl-stage" id="vsl-stage"></div>
+        <ol class="vsl-list" id="vsl-list"></ol>
+      </div>
+    </section>
+
+    <section class="statics-section shell" id="statics" aria-labelledby="statics-title">
+      <div class="section-head">
+        <h2 id="statics-title" data-copy="staticTitle">Static ads</h2>
+        <p data-copy="staticSub">Image ads for Meta, from online courses to B2B software.</p>
+      </div>
+      <div class="statics-grid" id="statics-grid"></div>
+    </section>
+
+    <section class="briefs-section shell" id="briefs" aria-labelledby="briefs-title">
+      <div class="section-head">
+        <h2 id="briefs-title" data-copy="briefsTitle">Creative briefs</h2>
+        <p data-copy="briefsSub">How I brief an ad before production: audience, insight, hooks, structure and a test plan.</p>
+      </div>
+      <div class="brief-grid" id="brief-grid"></div>
     </section>
 
     <section class="bring shell" id="bring" aria-labelledby="bring-title">
@@ -195,6 +228,13 @@
       <button id="close-case" class="icon-button" type="button"><span aria-hidden="true">×</span></button>
     </div>
     <div id="case-content"></div>
+  </dialog>
+  <dialog id="brief-dialog" aria-labelledby="brief-title">
+    <div class="dialog-toolbar">
+      <span class="dialog-brand" id="brief-brand" translate="no"></span>
+      <button id="close-brief" class="icon-button" type="button"><span aria-hidden="true">×</span></button>
+    </div>
+    <div id="brief-content" lang="en"></div>
   </dialog>
   <dialog id="media-dialog" aria-label="Creative preview">
     <div class="dialog-toolbar">
