@@ -771,3 +771,37 @@ html:lang(ru) .hero-copy h1 { font-size: clamp(2rem, 5.2vw, 4.65rem); }
 /* the spine fades out while the cards gather into the grid */
 .spiral .spine { opacity: calc(1 - var(--gather, 0)); }
 .spiral-dots [aria-current="true"] i { transition: width .4s var(--ease-out), background .3s; }
+
+/* ============ v7d: liquid column instead of the spine; cases as liquid glass ============ */
+.spine { width: 320px; margin-left: -160px; display: block; perspective: none; }
+.spine canvas { display: block; width: 100%; height: 100%; }
+.spine:not(.is-live) { background: radial-gradient(closest-side, #d7ed9fd9, #b9d98a73 55%, transparent) 50% 50% / 60% 100% no-repeat; filter: blur(8px); }
+.spine i, .spine-beam { display: none; }
+.work:not(.spiral) .spine { display: none; }
+@media (max-width: 699px) { .spine { width: 190px; margin-left: -95px; } }
+
+/* liquid glass: a thick clear slab — frosted, lit rim on top-left, a darker refracting edge low, a soft sheen */
+.cs-card { position: relative; isolation: isolate; border: 1px solid #ffffff99;
+  background: linear-gradient(150deg, #ffffffb3, #f6faef80 48%, #e9f1de99);
+  backdrop-filter: blur(20px) saturate(180%) brightness(1.04); -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.04);
+  box-shadow: inset 1.5px 1.5px 0 #ffffffeb, inset -1px -1px 0 #ffffff66, inset 0 -26px 46px -28px #8fb35a3d,
+    inset 0 24px 40px -26px #ffffffcc, 0 28px 64px #2b44201c, 0 2px 6px #2b442010; }
+.cs-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff00 28%, #ffffff00 62%, #e3f2bfcc 84%, #ffffff 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.cs-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 55% at 18% 0%, #ffffff9e, #ffffff00 58%), radial-gradient(80% 40% at 100% 100%, #d7ed9f40, #d7ed9f00 70%); }
+.spiral .cs-card { border-color: #ffffff8c;
+  background: linear-gradient(150deg, #ffffff99, #f6faef5c 48%, #e9f1de80);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.05); -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.05);
+  box-shadow: inset 1.5px 1.5px 0 #ffffffeb, inset -1px -1px 0 #ffffff66, inset 0 -26px 46px -28px #8fb35a3d,
+    inset 0 24px 40px -26px #ffffffcc, 0 30px 70px #2b44201f, 0 2px 6px #2b442010; }
+.spiral .cs-card:hover { box-shadow: inset 1.5px 1.5px 0 #fff, inset -1px -1px 0 #ffffff80, inset 0 -26px 46px -28px #8fb35a52,
+    inset 0 24px 40px -26px #ffffffe0, 0 32px 72px #2b442029, 0 2px 6px #2b442012; }
+@media (hover: hover) {
+  .cs-card:hover { box-shadow: inset 1.5px 1.5px 0 #fff, inset -1px -1px 0 #ffffff80, inset 0 -26px 46px -28px #8fb35a52,
+    inset 0 24px 40px -26px #ffffffe0, 0 32px 70px #2b442026, 0 2px 6px #2b442012; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cs-card, .spiral .cs-card { background: #f6f9f1; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

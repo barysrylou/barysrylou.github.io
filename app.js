@@ -719,14 +719,18 @@ const spiralNav = document.querySelector('#spiral-nav');
 const spiralQuery = matchMedia('(min-height: 540px) and (prefers-reduced-motion: no-preference)');
 let spiralOn = false, spiralTicking = false, spiralFront = -1;
 function spiralCards() { return [...caseGrid.querySelectorAll('.cs-card')]; }
-/* The glass spine in the middle: a column of glass vertebrae that twists as the cards spiral around it. */
+/* In the middle: a living column of the same liquid as the hero, flowing with the scroll. Made once and kept,
+   so the cards can be redrawn (language switch) without a new WebGL context. */
+let spine = null, spiralStep = 0;
 function addSpine() {
-  if (caseGrid.querySelector('.spine')) return;
-  const spine = document.createElement('div');
-  spine.className = 'spine';
-  spine.setAttribute('aria-hidden', 'true');
-  spine.innerHTML = '<span class="spine-beam"></span>' + Array.from({ length: 22 }, (_, i) => `<i style="--i: ${i}"></i>`).join('');
-  caseGrid.prepend(spine);
+  if (!spine) {
+    spine = document.createElement('div');
+    spine.className = 'spine';
+    spine.setAttribute('aria-hidden', 'true');
+    spine.innerHTML = '<canvas></canvas>';
+    if (liquid(spine.firstChild, 1, () => spiralStep)) spine.classList.add('is-live');
+  }
+  if (!caseGrid.contains(spine)) caseGrid.prepend(spine);
 }
 /* The spiral runs exactly while the stage is stuck under the header: from the moment it sticks to the moment it lets go. */
 const workSticky = document.querySelector('.work-sticky');
@@ -752,6 +756,7 @@ function updateSpiral() {
   const { top, length } = spiralRange();
   const progress = Math.min(1, Math.max(0, (scrollY - top) / length));
   const step = progress * spiralSteps();
+  spiralStep = step;
   const last = cases.length - 1;
   const focus = Math.min(step, last);
   const raw = Math.min(1, Math.max(0, (step - last) / SPIRAL_GATHER));
@@ -804,7 +809,7 @@ function setSpiral() {
   spiralOn = spiralQuery.matches;
   work.classList.toggle('spiral', spiralOn);
   spiralNav.hidden = !spiralOn;
-  if (!spiralOn) { caseGrid.querySelector('.spine')?.remove(); spiralCards().forEach((card) => { card.removeAttribute('tabindex'); for (const p of ['transform', 'opacity', 'zIndex', 'filter', 'pointerEvents']) card.style[p] = ''; }); }
+  if (!spiralOn) { spine?.remove(); spiralCards().forEach((card) => { card.removeAttribute('tabindex'); for (const p of ['transform', 'opacity', 'zIndex', 'filter', 'pointerEvents']) card.style[p] = ''; }); }
   else { addSpine(); renderSpiralNav(); updateSpiral(); }
 }
 spiralNav.addEventListener('click', (event) => {
@@ -835,18 +840,19 @@ addEventListener('scroll', () => { if (!heroTicking) { heroTicking = true; reque
 addEventListener('resize', () => { setScrollbar(); updateHero(); });
 setScrollbar(); updateHero();
 
-/* Abstract video: a slow liquid of the site's own sage, lime and olive, drawn live with WebGL.
-   It runs only while the hero is on screen; without WebGL the glass ring image stays. */
-(function heroVideo() {
-  const canvas = document.querySelector('.hero-video');
+/* Liquid: a slow flow of the site's own sage, lime and olive, drawn live with WebGL. mode 0 = the hero's free-form
+   shape, mode 1 = a tall column with a soft glow (the case spiral), which also flows with flow() (the scroll).
+   It runs only while on screen; without WebGL it returns false and the fallback stays. */
+function liquid(canvas, mode, flow) {
   const gl = canvas && canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
-  if (!gl) return;
+  if (!gl) return false;
+  const moving = matchMedia('(prefers-reduced-motion: no-preference)');
   const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-  const fs = `precision mediump float;uniform vec2 r;uniform float t;
+  const fs = `precision mediump float;uniform vec2 r;uniform float t,m,s;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
-void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y)*1.7;float T=t*.05;
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y)*1.7;p.y+=s*.7;float T=t*.05;
 vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T));
 vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+T*1.3),fbm(p+3.*q+vec2(8.3,2.8)-T*.8));
 float f=fbm(p+3.2*w);
@@ -855,6 +861,13 @@ vec3 c=mix(paper,sage,smoothstep(.2,.72,f));
 c=mix(c,lime,smoothstep(.5,1.,length(q))*.9);
 c=mix(c,deep,smoothstep(.42,.9,w.x*f*1.8)*.7);
 float band=sin((f+w.y)*16.)*.5+.5;c+=pow(band,12.)*.3;
+if(m>.5){float x=abs(uv.x-.5),y=uv.y*r.y/r.x;c=mix(c,vec3(.74,.87,.5),.45);
+float W=.19+.045*sin(y*2.2+T*5.+s*1.6)+.03*sin(y*4.9-T*7.-s*2.4)+.09*(fbm(vec2(y*.8+s*.5,T*2.))-.5);
+float px=1.5/r.x;float al=1.-smoothstep(W-px,W+px,x);
+c+=smoothstep(W-.05,W,x)*.24;c+=pow(max(0.,1.-abs(uv.x-.5+W*.45)/.05),2.)*.18*al;
+float fade=smoothstep(0.,.14,uv.y)*smoothstep(1.,.86,uv.y);
+float g=pow(1.-smoothstep(W,W+.22,x),2.)*.38*(1.-al);
+gl_FragColor=vec4((c*al+vec3(.8,.9,.55)*g)*fade,(al+g)*fade);return;}
 c+=pow(max(0.,1.-length(uv-vec2(.72,.78))*1.5),3.)*.28;
 vec2 o=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float a=atan(o.y,o.x),d=length(o);
 float R=.45+.055*sin(3.*a+T*6.)+.04*sin(5.*a-T*4.+1.3)+.025*sin(7.*a+T*8.+2.)+.07*(fbm(vec2(cos(a),sin(a))*1.3+T*2.)-.5);
@@ -866,14 +879,15 @@ gl_FragColor=vec4(c*al,al);}`;
   gl.attachShader(program, shader(gl.VERTEX_SHADER, vs));
   gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fs));
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(program, 'a');
   gl.enableVertexAttribArray(a);
   gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  const uR = gl.getUniformLocation(program, 'r'), uT = gl.getUniformLocation(program, 't');
+  const uR = gl.getUniformLocation(program, 'r'), uT = gl.getUniformLocation(program, 't'), uS = gl.getUniformLocation(program, 's');
+  gl.uniform1f(gl.getUniformLocation(program, 'm'), mode);
   const scale = Math.min(1, (devicePixelRatio || 1) * 0.6);   // soft gradients need few pixels
   function size() {
     const w = Math.max(1, Math.round(canvas.clientWidth * scale)), h = Math.max(1, Math.round(canvas.clientHeight * scale));
@@ -884,17 +898,19 @@ gl_FragColor=vec4(c*al,al);}`;
   let visible = true, frame = 0, last = 0;
   function draw(now) {
     frame = 0;
-    if (now - last > 32) { last = now; size(); gl.uniform1f(uT, (now - start) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); }
-    if (visible && motionOK.matches && !document.hidden) frame = requestAnimationFrame(draw);
+    if (now - last > 32) { last = now; size(); gl.uniform1f(uT, (now - start) / 1000); gl.uniform1f(uS, flow ? flow() : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    if (visible && moving.matches && !document.hidden) frame = requestAnimationFrame(draw);
   }
   function play() { if (!frame) frame = requestAnimationFrame(draw); }
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) play(); }).observe(canvas);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
-  motionOK.addEventListener?.('change', play);
+  moving.addEventListener?.('change', play);
   addEventListener('resize', play);
   draw(performance.now());
-  canvas.closest('.hero-art').classList.add('has-video');
-})();
+  return true;
+}
+const heroCanvas = document.querySelector('.hero-video');
+if (heroCanvas && liquid(heroCanvas, 0)) heroCanvas.closest('.hero-art').classList.add('has-video');
 
 /* Phone menu: the nav words open as a sheet under the bar. */
 menuButton.addEventListener('click', () => {
