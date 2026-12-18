@@ -218,3 +218,17 @@ const revenueCase = {
 for (const [code, value] of Object.entries(revenueCase)) {
   if (locales[code]) locales[code].ui.revenueCase = value;
 }
+
+/* VSL cost label (18 Dec 2026): the CPA there is a purchase (DTC) or a first deposit (iGaming app), not a lead. */
+const vslCostLabels = {
+  en: ['Cost per purchase', 'Cost per first deposit'], de: ['Kosten pro Kauf', 'Kosten pro Ersteinzahlung'],
+  fr: ['Coût par achat', 'Coût par premier dépôt'], es: ['Coste por compra', 'Coste por primer depósito'],
+  pt: ['Custo por compra', 'Custo por primeiro depósito'], nl: ['Kosten per aankoop', 'Kosten per eerste storting'],
+  da: ['Pris pr. køb', 'Pris pr. første indbetaling'], nb: ['Kostnad per kjøp', 'Kostnad per første innskudd'],
+  sv: ['Kostnad per köp', 'Kostnad per första insättning'], fi: ['Hinta per osto', 'Hinta per ensitalletus'],
+  uk: ['Вартість покупки', 'Вартість першого депозиту'], pl: ['Koszt zakupu', 'Koszt pierwszego depozytu'],
+  ru: ['Стоимость покупки', 'Стоимость первого депозита']
+};
+for (const [code, [purchase, ftd]] of Object.entries(vslCostLabels)) {
+  if (locales[code]) Object.assign(locales[code].ui, { vslPurchase: purchase, vslFtd: ftd });
+}

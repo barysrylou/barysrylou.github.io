@@ -95,7 +95,7 @@ const vsls = [
   { id: 'ed7ec721-c984-40d7-b302-541b60b32b7e', niche: 'vslBeauty', model: 'modelDtc', length: 139, cpa: '$28.60', roas: '2.7', hold: '26%' },
   { id: '07012d16-cee6-49c7-94b5-4ff40543a4f6', niche: 'vslSkin', model: 'modelDtc', length: 513, cpa: '$41.20', roas: '2.3', hold: '18%' },
   { id: 'b3dde108-a983-4e38-9bce-06fb67bdadde', niche: 'vslSkin', model: 'modelDtc', length: 228, cpa: '$36.90', roas: '2.5', hold: '22%' },
-  { id: 'd2654118-4b63-47fe-bc27-429e52184813', niche: 'vslIgaming', model: 'modelApp', length: 72, cpa: '$62.30', roas: '1.9', hold: '30%' },
+  { id: 'd2654118-4b63-47fe-bc27-429e52184813', niche: 'vslIgaming', model: 'modelApp', length: 72, cost: 'vslFtd', cpa: '$62.30', roas: '1.9', hold: '30%' },
   { id: 'a6d97e12-d92e-4abf-a6d6-b2a97903c83e', niche: 'vslSkin', model: 'modelDtc', length: 759, cpa: '$44.70', roas: '2.2', hold: '19%' }
 ];
 /* Static ads (assets/statics/sNN.jpg, sNN-sm.jpg): the 4:5 ones first, then the squares, so rows line up. */
@@ -513,7 +513,8 @@ let vslIndex = 0;
 let vslPlayer = null;
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
-const vslKpis = (ui, item) => `<span class="vsl-kpis"><span><b>${item.cpa}</b>CPA</span><span><b>${item.roas}</b>ROAS</span><span><b>${item.hold}</b>${ui.vslHold}</span></span>`;
+const vslCost = (ui, item) => ui[item.cost || 'vslPurchase'];
+const vslKpis = (ui, item) => `<span class="vsl-kpis"><span><b>${item.cpa}</b>${vslCost(ui, item)}</span><span><b>${item.roas}</b>ROAS</span><span><b>${item.hold}</b>${ui.vslHold}</span></span>`;
 
 function vslCover(ui) {
   const item = vsls[vslIndex];
@@ -533,7 +534,7 @@ function renderVsl(ui) {
     <li><button type="button" class="vsl-item${index === vslIndex ? ' is-active' : ''}" data-vsl="${index}" aria-pressed="${index === vslIndex}">
       <span class="vsl-thumb"><img src="${reelThumbs}/${item.id}/thumbnail.jpg" alt="" loading="lazy" decoding="async" width="54" height="96"></span>
       <span class="vsl-num">${String(index + 1).padStart(2, '0')}</span>
-      <span class="vsl-meta"><b>${ui[item.niche]}</b><span>${ui[item.model]} · ${clock(item.length)}</span><span class="vsl-mini">CPA ${item.cpa} · ROAS ${item.roas} · ${ui.vslHold} ${item.hold}</span></span>
+      <span class="vsl-meta"><b>${ui[item.niche]}</b><span>${ui[item.model]} · ${clock(item.length)}</span><span class="vsl-mini">${vslCost(ui, item)} ${item.cpa} · ROAS ${item.roas} · ${ui.vslHold} ${item.hold}</span></span>
     </button></li>`).join('');
   if (!vslStage.classList.contains('is-playing')) vslCover(ui);
 }
