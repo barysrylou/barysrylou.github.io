@@ -964,3 +964,58 @@ nav a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px
   .brief-script table { min-width: 0; }
 }
 .vsl-caption b small { display: block; margin-top: .15rem; font-size: .8rem; font-weight: 600; opacity: .8; }
+
+/* ---------- v8b (18 Dec 2026): briefs tied to ad-account results ---------- */
+.brief-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brief-card .brief-win + .brief-open { margin-top: .2rem; }
+.brief-win { margin-top: auto; display: grid; gap: .15rem; padding: .85rem .95rem; border-radius: 16px; background: #eef4e6; box-shadow: inset 0 0 0 1px #dfe8d4; }
+.brief-win-tag { justify-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7c8c6f; }
+.brief-win strong { font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.05; letter-spacing: -.02em; color: #2c3a22; font-variant-numeric: tabular-nums; }
+.brief-win span:last-child { font-size: .84rem; color: var(--muted); line-height: 1.35; }
+.brief-core { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 0; }
+.brief-core div { padding: .85rem 1rem; border-radius: 14px; background: #f4f8ee; }
+.brief-core div.is-message { grid-column: 1 / -1; background: #f4f9ea; border-left: 4px solid var(--lime); border-radius: 0 14px 14px 0; }
+.brief-core div.is-message dd { font-size: 1.15rem; font-weight: 650; }
+.brief-core dt, .brief-copy dt, .brief-stats dt { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); margin-bottom: .3rem; }
+.brief-core dd, .brief-copy dd { margin: 0; line-height: 1.5; }
+.brief-copy { display: grid; gap: .5rem; margin: 0; }
+.brief-copy div { padding: .7rem .9rem; border-radius: 12px; border: 1px dashed var(--line); }
+.brief-doc section.is-evidence .brief-options li { background: #eef4e6; }
+.brief-doc section.is-result { padding: 1.4rem 1.2rem; margin-top: .8rem; border-radius: 20px; border-bottom: 0; background: linear-gradient(160deg, #f4f9ea, #e9f1de); box-shadow: inset 0 0 0 1px #d7e4c4; }
+.brief-result { display: grid; gap: 1rem; }
+.brief-result-lead { margin: 0; font-weight: 600; }
+.brief-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 0; }
+.brief-stats div { padding: .75rem .85rem; border-radius: 14px; background: #fff; box-shadow: 0 8px 20px #344c2110; }
+.brief-stats dd { margin: 0; display: grid; gap: .1rem; }
+.brief-stats strong { font-size: 1.45rem; letter-spacing: -.02em; color: #2c3a22; font-variant-numeric: tabular-nums; }
+.brief-stats span { font-size: .8rem; color: var(--muted); }
+.brief-report { max-width: 100%; }
+.brief-result-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.brief-result-cols h4 { margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); }
+.brief-result-cols ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; line-height: 1.5; }
+.case-brief { margin-top: .9rem; }
+@media (max-width: 1180px) { .brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brief-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .brief-grid { grid-template-columns: none; } }
+@media (max-width: 760px) {
+  .brief-core, .brief-result-cols { grid-template-columns: 1fr; }
+  .brief-doc section.is-result { padding: 1.1rem .9rem; }
+}
+
+/* v8c (18 Dec 2026): niche captions under video and static ads, VSL figures. */
+.media-tag { display: block; margin: .55rem .2rem 0; color: var(--muted); font-size: .8rem; line-height: 1.3; text-align: left; }
+.media-tag b { color: var(--ink, #1b2a18); font-weight: 650; }
+.reel-item { min-width: 0; scroll-snap-align: start; }
+.static-open { aspect-ratio: auto; overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+.static-frame { display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: #dce6d6; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.static-open.is-square .static-frame { aspect-ratio: 1; }
+@media (hover: hover) { .static-open:hover { transform: none; box-shadow: none; } .static-open:hover .static-frame { transform: translateY(-2px); box-shadow: 0 22px 38px #1e341a26; } }
+.static-open.is-square { aspect-ratio: auto; }
+.vsl-kpis { position: absolute; z-index: 1; left: 1.1rem; right: 1.1rem; top: 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.vsl-kpis > span { display: grid; padding: .42rem .7rem .46rem; border-radius: 14px; background: #16241459; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px #ffffff33; color: #fff; font-size: .7rem; font-weight: 600; line-height: 1.15; text-align: left; }
+.vsl-kpis b { font-size: 1.02rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+.vsl-meta .vsl-mini { color: var(--olive); font-size: .8rem; font-weight: 620; }
+@media (prefers-reduced-transparency: reduce) { .vsl-kpis > span { background: #1b2a18cc; backdrop-filter: none; } }
+/* Longer hero headline with the spend figure (18 Dec 2026): a size that keeps it clear of the photo. */
+html .hero-copy h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); }
+@media (max-width: 790px) { html .hero-copy h1 { font-size: min(9vw, 3.6rem); } }

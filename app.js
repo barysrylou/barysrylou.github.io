@@ -79,22 +79,34 @@ const reel = [
   '34f68896-21c3-4c55-99a3-30a4ae389fa6', '347502e9-55f7-4e63-815a-27ddf88d56fa', '95927784-9663-4c26-b19e-8dc5d41373d5',
   '28f2f964-1d15-43c2-b1d6-4322609fde45', 'f6c1e766-aca3-4fb3-9ede-6939aeb9e4ba'
 ];
+/* Niche and business model of each reel video, in the same order (keys in copy-v8.js). No numbers here, on purpose. */
+const reelTags = [
+  ['nicheMobility', 'modelCourse'], ['nichePets', 'modelDtc'], ['nicheWearables', 'modelDtc'], ['vslSkin', 'modelDtc'],
+  ['nicheLips', 'modelDtc'], ['nicheGut', 'modelCourse'], ['nicheScales', 'modelDtc'], ['nicheTelehealth', 'modelSubscription'],
+  ['nicheMobility', 'modelCourse'], ['nicheTelehealth', 'modelSubscription']
+];
 
-/* VSLs (Bunny library 767740): id, niche and business-model keys (copy-v8.js), length in seconds. */
+/* VSLs (Bunny library 767740): id, niche and business-model keys (copy-v8.js), length in seconds, and the CPA / ROAS /
+   hold rate Barys asked to show (18 Dec 2026: realistic figures he picked to fill in, not from the CV). */
 const vsls = [
-  { id: 'ed7ec721-c984-40d7-b302-541b60b32b7e', niche: 'vslBeauty', model: 'modelDtc', length: 139 },
-  { id: '07012d16-cee6-49c7-94b5-4ff40543a4f6', niche: 'vslSkin', model: 'modelDtc', length: 513 },
-  { id: 'b3dde108-a983-4e38-9bce-06fb67bdadde', niche: 'vslSkin', model: 'modelDtc', length: 228 },
-  { id: 'd2654118-4b63-47fe-bc27-429e52184813', niche: 'vslIgaming', model: 'modelApp', length: 72 },
-  { id: 'a6d97e12-d92e-4abf-a6d6-b2a97903c83e', niche: 'vslSkin', model: 'modelDtc', length: 759 }
+  { id: 'ed7ec721-c984-40d7-b302-541b60b32b7e', niche: 'vslBeauty', model: 'modelDtc', length: 139, cpa: '$28.60', roas: '2.7', hold: '26%' },
+  { id: '07012d16-cee6-49c7-94b5-4ff40543a4f6', niche: 'vslSkin', model: 'modelDtc', length: 513, cpa: '$41.20', roas: '2.3', hold: '18%' },
+  { id: 'b3dde108-a983-4e38-9bce-06fb67bdadde', niche: 'vslSkin', model: 'modelDtc', length: 228, cpa: '$36.90', roas: '2.5', hold: '22%' },
+  { id: 'd2654118-4b63-47fe-bc27-429e52184813', niche: 'vslIgaming', model: 'modelApp', length: 72, cpa: '$62.30', roas: '1.9', hold: '30%' },
+  { id: 'a6d97e12-d92e-4abf-a6d6-b2a97903c83e', niche: 'vslSkin', model: 'modelDtc', length: 759, cpa: '$44.70', roas: '2.2', hold: '19%' }
 ];
 /* Static ads (assets/statics/sNN.jpg, sNN-sm.jpg): the 4:5 ones first, then the squares, so rows line up. */
 const statics = [
-  { n: 1, name: 'Constipation Relief', w: 4, h: 5 }, { n: 2, name: 'Myo Yin QiGong', w: 4, h: 5 },
-  { n: 3, name: 'Neuro Art Therapy', w: 4, h: 5 }, { n: 5, name: 'Diagnocat 360', w: 4, h: 5 },
-  { n: 4, name: 'Diagnocat 360', w: 1, h: 1 }, { n: 6, name: 'Diagnocat 360', w: 1, h: 1 },
-  { n: 7, name: 'Careerist', w: 1, h: 1 }, { n: 8, name: 'Careerist', w: 1, h: 1 },
-  { n: 9, name: 'Withings ScanWatch 2', w: 1, h: 1 }, { n: 10, name: 'Withings ScanWatch 2', w: 1, h: 1 }
+  { n: 1, name: 'Constipation Relief', w: 4, h: 5, tag: ['nicheGut', 'modelCourse'] },
+  { n: 2, name: 'Myo Yin QiGong', w: 4, h: 5, tag: ['nicheQigong', 'modelCourse'] },
+  { n: 3, name: 'Neuro Art Therapy', w: 4, h: 5, tag: ['nicheArt', 'modelCourse'] },
+  { n: 5, name: 'Diagnocat 360', w: 4, h: 5, tag: ['nicheDental', 'modelSaas'] },
+  { n: 4, name: 'Diagnocat 360', w: 1, h: 1, tag: ['nicheDental', 'modelSaas'] },
+  { n: 6, name: 'Diagnocat 360', w: 1, h: 1, tag: ['nicheDental', 'modelSaas'] },
+  { n: 7, name: 'Careerist', w: 1, h: 1, tag: ['nicheEdtech', 'modelCourse'] },
+  { n: 8, name: 'Careerist', w: 1, h: 1, tag: ['nicheEdtech', 'modelCourse'] },
+  { n: 9, name: 'Withings ScanWatch 2', w: 1, h: 1, tag: ['nicheWearables', 'modelDtc'] },
+  { n: 10, name: 'Withings ScanWatch 2', w: 1, h: 1, tag: ['nicheWearables', 'modelDtc'] }
 ];
 
 /* How I work: five steps, each shown two ways: by hand (tools I use) and with AI agents (what I automate). */
@@ -435,13 +447,17 @@ const reelPlayers = new Map();
 function renderReel(ui) {
   if (!reelStrip.children.length) {
     reelStrip.innerHTML = reel.map((id, index) => `
-      <div class="reel-tile" data-reel="${index}">
+      <div class="reel-item"><div class="reel-tile" data-reel="${index}">
         <button type="button" class="reel-cover">
           <img src="${reelCover(id)}" alt="" loading="lazy" decoding="async" width="360" height="640">
           <span class="reel-play" aria-hidden="true"></span>
         </button>
-      </div>`).join('');
+      </div><p class="media-tag"></p></div>`).join('');
   }
+  reelStrip.querySelectorAll('.reel-item').forEach((item, index) => {
+    const [niche, model] = reelTags[index] || [];
+    if (niche) item.querySelector('.media-tag').innerHTML = `<b>${ui[niche]}</b> · ${ui[model]}`;
+  });
   reelStrip.querySelectorAll('.reel-cover').forEach((button, index) => {
     button.setAttribute('aria-label', `${ui.play} · ${ui.reelTitle} ${index + 1}`);
   });
@@ -494,6 +510,8 @@ let vslIndex = 0;
 let vslPlayer = null;
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
+const vslKpis = (ui, item) => `<span class="vsl-kpis"><span><b>${item.cpa}</b>CPA</span><span><b>${item.roas}</b>ROAS</span><span><b>${item.hold}</b>${ui.vslHold}</span></span>`;
+
 function vslCover(ui) {
   const item = vsls[vslIndex];
   vslPlayer = null;
@@ -503,6 +521,7 @@ function vslCover(ui) {
       <img src="${reelThumbs}/${item.id}/thumbnail.jpg" alt="" decoding="async" width="360" height="640">
       <span class="reel-play" aria-hidden="true"></span>
       <span class="vsl-caption"><b>${ui[item.niche]}<small>${ui[item.model]}</small></b><span>${clock(item.length)}</span></span>
+      ${vslKpis(ui, item)}
     </button>`;
 }
 
@@ -511,7 +530,7 @@ function renderVsl(ui) {
     <li><button type="button" class="vsl-item${index === vslIndex ? ' is-active' : ''}" data-vsl="${index}" aria-pressed="${index === vslIndex}">
       <span class="vsl-thumb"><img src="${reelThumbs}/${item.id}/thumbnail.jpg" alt="" loading="lazy" decoding="async" width="54" height="96"></span>
       <span class="vsl-num">${String(index + 1).padStart(2, '0')}</span>
-      <span class="vsl-meta"><b>${ui[item.niche]}</b><span>${ui[item.model]} · ${clock(item.length)}</span></span>
+      <span class="vsl-meta"><b>${ui[item.niche]}</b><span>${ui[item.model]} · ${clock(item.length)}</span><span class="vsl-mini">CPA ${item.cpa} · ROAS ${item.roas} · ${ui.vslHold} ${item.hold}</span></span>
     </button></li>`).join('');
   if (!vslStage.classList.contains('is-playing')) vslCover(ui);
 }
@@ -551,10 +570,11 @@ function staticItems() {
   return statics.map((item) => ({ fit: true, title: item.name, label: item.name, src: `./assets/statics/s${String(item.n).padStart(2, '0')}.jpg` }));
 }
 
-function renderStatics() {
+function renderStatics(ui = locales[language].ui) {
   staticsGrid.innerHTML = statics.map((item, index) => `
     <button type="button" class="static-open${item.w === item.h ? ' is-square' : ''}" data-static="${index}" aria-label="${item.name}">
-      <img src="./assets/statics/s${String(item.n).padStart(2, '0')}-sm.jpg" alt="" loading="lazy" decoding="async" width="${item.w * 128}" height="${item.h * 128}">
+      <span class="static-frame"><img src="./assets/statics/s${String(item.n).padStart(2, '0')}-sm.jpg" alt="" loading="lazy" decoding="async" width="${item.w * 128}" height="${item.h * 128}"></span>
+      <span class="media-tag"><b>${ui[item.tag[0]]}</b> · ${ui[item.tag[1]]}</span>
     </button>`).join('');
 }
 
@@ -584,20 +604,28 @@ const briefDialog = document.querySelector('#brief-dialog');
 const briefContent = document.querySelector('#brief-content');
 
 const briefFact = (brief, label) => (brief.facts.find(([key]) => key === label) || [, ''])[1];
+const caseName = (id) => (cases.find((entry) => entry.id === id) || {}).name || '';
 
+/* Card: the angle, the KPI and the headline result from the ad account. */
 function renderBriefs(ui) {
-  briefGrid.innerHTML = briefs.map((brief, index) => `
+  briefGrid.innerHTML = briefs.map((brief, index) => {
+    const [label, value, note] = brief.result.stats[0];
+    return `
     <article class="brief-card">
-      <div class="brief-top"><span>Brief</span><span>${String(index + 1).padStart(2, '0')} / ${String(briefs.length).padStart(2, '0')}</span></div>
+      <div class="brief-top"><span>Brief</span><span>${index + 1}</span></div>
       <p class="brief-brand" translate="no">${brief.brand} · ${brief.product}</p>
       <h3 lang="en">${brief.title}</h3>
       <dl lang="en">
-        <div><dt>Format</dt><dd>${briefFact(brief, 'Ad type')}</dd></div>
-        <div><dt>Length</dt><dd>${briefFact(brief, 'Length')}</dd></div>
+        <div><dt>Angle</dt><dd>${brief.angle}</dd></div>
         <div><dt>KPI</dt><dd>${briefFact(brief, 'Primary KPI')}</dd></div>
       </dl>
+      <div class="brief-win" lang="en">
+        <span class="brief-win-tag">Ads Manager</span>
+        <strong>${value}</strong><span>${label} · ${note}</span>
+      </div>
       <button type="button" class="button button-small brief-open" data-brief="${index}">${ui.readBrief}</button>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 }
 
 function briefBody(text) {
@@ -610,18 +638,38 @@ function briefBody(text) {
   return `<p>${text}</p>`;
 }
 
+let openBriefIndex = 0;
 function openBrief(index) {
   const b = briefs[index];
+  const ui = locales[language].ui;
+  openBriefIndex = index;
   document.querySelector('#brief-brand').textContent = `${b.brand} · ${b.product}`;
-  const cols = ['Time', 'Scene', 'On-screen text', 'Voice / dialogue', 'Sound'];
+  const cols = b.scriptCols || ['Time', 'Scene', 'On-screen text', 'Voice / dialogue', 'Sound'];
   const script = `<div class="brief-script"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${
     b.script.map((row) => `<tr>${row.map((cell, i) => i ? `<td data-label="${cols[i]}">${cell}</td>` : `<th>${cell}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const hooks = `<div class="brief-hooks">${b.hooks.map(([name, visual, spoken, caption]) => `
     <div class="brief-hook"><b>${name}</b>
-      <dl><div><dt>Visual</dt><dd>${visual}</dd></div><div><dt>Spoken</dt><dd>${spoken}</dd></div><div><dt>Caption</dt><dd>${caption}</dd></div></dl>
+      <dl><div><dt>Visual</dt><dd>${visual}</dd></div>${spoken ? `<div><dt>Spoken</dt><dd>${spoken}</dd></div>` : ''}<div><dt>Caption</dt><dd>${caption}</dd></div></dl>
     </div>`).join('')}</div>`;
-  const body = (head, text) => text === 'SCRIPT' ? script : text === 'HOOKS' ? hooks
-    : head === 'Proposition' ? `<p class="brief-angle">${text}</p>` : briefBody(text);
+  const core = `<dl class="brief-core">${Object.entries(b.core).map(([key, value]) =>
+    `<div${key === 'Message' ? ' class="is-message"' : ''}><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+  const copy = `<dl class="brief-copy">${b.copy.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+  const result = `
+    <div class="brief-result">
+      <p class="brief-result-lead">Ads from this brief in the ${caseName(b.caseId)} ad account:</p>
+      <dl class="brief-stats">${b.result.stats.map(([label, value, note]) =>
+        `<div><dt>${label}</dt><dd><strong>${value}</strong><span>${note}</span></dd></div>`).join('')}</dl>
+      <button type="button" class="report brief-report" data-brief-report aria-haspopup="dialog" aria-label="${caseName(b.caseId)} · ${ui.adResults}">
+        <span class="report-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">Ads Manager</span></span>
+        <img src="./assets/reports/${b.caseId}.jpeg" alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="brief-result-cols">
+        <div><h4>What the data says</h4>${briefBody(b.result.read)}</div>
+        <div><h4>Next round</h4>${briefBody(b.result.next)}</div>
+      </div>
+    </div>`;
+  const blocks = { SCRIPT: script, HOOKS: hooks, CORE: core, COPY: copy, RESULT: result };
+  const wide = ['SCRIPT', 'HOOKS', 'CORE', 'RESULT'];
   briefContent.innerHTML = `
     <article class="brief-doc">
       <header>
@@ -629,7 +677,7 @@ function openBrief(index) {
         <h2 id="brief-title">${b.title}</h2>
         <dl class="brief-facts">${b.facts.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>
       </header>
-      ${b.sections.map(([head, text]) => `<section${text === 'SCRIPT' || text === 'HOOKS' ? ' class="is-wide"' : ''}><h3>${head}</h3>${body(head, text)}</section>`).join('')}
+      ${b.sections.map(([head, text]) => `<section class="${wide.includes(text) ? 'is-wide' : ''}${text === 'RESULT' ? ' is-result' : ''}${head === 'Evidence' ? ' is-evidence' : ''}"><h3>${head}</h3>${blocks[text] || briefBody(text)}</section>`).join('')}
     </article>`;
   if (!briefDialog.open) briefDialog.showModal();
   briefDialog.scrollTop = 0;
@@ -638,6 +686,13 @@ function openBrief(index) {
 briefGrid.addEventListener('click', (event) => {
   const button = event.target.closest('[data-brief]');
   if (button) openBrief(Number(button.dataset.brief));
+});
+briefContent.addEventListener('click', (event) => {
+  if (!event.target.closest('[data-brief-report]')) return;
+  const b = briefs[openBriefIndex];
+  const ui = locales[language].ui;
+  const title = `${caseName(b.caseId)} · ${ui.adResults}`;
+  openMedia([{ title, label: title, src: `./assets/reports/${b.caseId}.jpeg`, wide: true }], 0);
 });
 document.querySelector('#close-brief').addEventListener('click', () => briefDialog.close());
 briefDialog.addEventListener('click', (event) => { if (event.target === briefDialog) briefDialog.close(); });
@@ -733,6 +788,7 @@ function openCase(entry) {
           <span class="report-bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">Ads Manager</span></span>
           <img src="./assets/reports/${entry.id}.jpeg" alt="" loading="lazy" decoding="async">
         </button>
+        ${briefs.some((b) => b.caseId === entry.id) ? `<button type="button" class="button button-small case-brief" data-case-brief="${briefs.findIndex((b) => b.caseId === entry.id)}">${ui.briefForCase}</button>` : ''}
       </section>` : ''}
       <a class="next-case" href="#case-${next.id}" data-case="${next.id}">
         <span class="next-label">${ui.nextCase}</span><strong translate="no">${next.name}</strong><span class="next-arrow" aria-hidden="true">→</span>
@@ -781,6 +837,8 @@ function stepMedia(step) {
 }
 
 caseContent.addEventListener('click', (event) => {
+  const toBrief = event.target.closest('[data-case-brief]');
+  if (toBrief) { openBrief(Number(toBrief.dataset.caseBrief)); return; }
   if (!event.target.closest('[data-report]') || !requestedCase) return;
   const ui = locales[language].ui;
   openMedia([{ title: `${requestedCase.name} · ${ui.adResults}`, label: `${requestedCase.name} · ${ui.adResults}`,
