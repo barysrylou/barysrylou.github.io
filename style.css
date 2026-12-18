@@ -1019,3 +1019,18 @@ nav a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px
 /* Longer hero headline with the spend figure (18 Dec 2026): a size that keeps it clear of the photo. */
 html .hero-copy h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); }
 @media (max-width: 790px) { html .hero-copy h1 { font-size: min(9vw, 3.6rem); } }
+
+/* Four hero stats (18 Dec 2026): spend, client revenue, team volume, years. 2 × 2 on narrow screens. */
+.stats dl, html:lang(ru) .stats dl { grid-template-columns: minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,.85fr); }
+.stats dd { font-size: clamp(1.5rem, 2.55vw, 2.5rem); white-space: nowrap; }
+.stats dl div { padding-inline: clamp(.9rem, 2.2vw, 2rem); }
+@media (max-width: 790px) {
+  .stats dl, html:lang(ru) .stats dl { grid-template-columns: 1fr 1fr; row-gap: .75rem; }
+  .stats dl div:nth-child(2), html:lang(ru) .stats dl div:nth-child(2) { grid-area: auto; border-top: none; padding-top: 0; margin-top: 0; }
+  .stats dl div:nth-child(3) { border-left: none; }
+  .stats dl div:nth-child(n+3) { border-top: 1px solid #aebfa89e; padding-top: .75rem; }
+  .stats dd { font-size: clamp(1.25rem, 6vw, 2rem); }
+}
+/* Client revenue on the case cards. */
+.cs-rev { display: inline-block; justify-self: start; align-self: start; margin-top: .35rem; padding: .22rem .6rem; border-radius: 999px;
+  background: #eef7dbd9; box-shadow: inset 0 0 0 1px #d7ed9f; color: #3d5222; font-size: .74rem; font-weight: 650; line-height: 1.3; }

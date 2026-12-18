@@ -207,3 +207,14 @@ const subscriptionModel = {
 for (const [code, value] of Object.entries(subscriptionModel)) {
   if (locales[code]) locales[code].ui.modelSubscription = value;
 }
+
+/* Client revenue on each case (18 Dec 2026). {n} = number of figures (English idiom), {amt} = $1M+ / $10M+ / $100M+. */
+const revenueCase = {
+  en: '{n}-figure annual revenue', de: 'Jahresumsatz {amt}', fr: 'CA annuel {amt}', es: 'Facturación anual {amt}',
+  pt: 'Faturação anual {amt}', nl: 'Jaaromzet {amt}', da: 'Årlig omsætning {amt}', nb: 'Årsomsetning {amt}',
+  sv: 'Årsomsättning {amt}', fi: 'Liikevaihto {amt} vuodessa', uk: 'Річна виручка {amt}', pl: 'Roczne przychody {amt}',
+  ru: 'Годовая выручка {amt}'
+};
+for (const [code, value] of Object.entries(revenueCase)) {
+  if (locales[code]) locales[code].ui.revenueCase = value;
+}

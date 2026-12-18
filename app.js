@@ -4,7 +4,7 @@
    the ads that may be shown live in the "Creative samples" reel below. */
 const cases = [
   {
-    id: 'withings', name: 'Withings', chart: 'pair',
+    id: 'withings', name: 'Withings', chart: 'pair', revenue: 9,
     dates: [2025, 0, 4], short: 'purchaseRoas',
     metrics: [
       ['purchaseRoas', ['roas', 2.1, 2.6]],
@@ -13,7 +13,7 @@ const cases = [
     ]
   },
   {
-    id: 'starleads', name: 'Starleads', chart: 'regions',
+    id: 'starleads', name: 'Starleads', chart: 'regions', revenue: 8,
     dates: [2026, 0, 5], short: 'monthlySpend',
     metrics: [
       ['monthlySpend', ['usdCompact', 840000, 1200000]],
@@ -24,7 +24,7 @@ const cases = [
     regions: [[-24, 2.8], [-19, 2.5], [-21, 2.3], [-16, 2.2], [-27, 2.7], [-13, 1.9]]
   },
   {
-    id: 'toggle-vpn', name: 'Toggle VPN', chart: 'pair',
+    id: 'toggle-vpn', name: 'Toggle VPN', chart: 'pair', revenue: 7,
     dates: [2024, 1, 6], short: 'cpi',
     metrics: [
       ['cpi', ['usdCents', 4, 3.25]],
@@ -34,7 +34,7 @@ const cases = [
     ]
   },
   {
-    id: 'new-mind-start', name: 'New Mind Start', chart: 'pair',
+    id: 'new-mind-start', name: 'New Mind Start', chart: 'pair', revenue: 7,
     dates: [2024, 0, 5], short: 'subscriptionCpa',
     metrics: [
       ['subscriptionCpa', ['usd', 60, 50]],
@@ -44,7 +44,7 @@ const cases = [
     ]
   },
   {
-    id: 'careerist', name: 'Careerist', chart: 'pair',
+    id: 'careerist', name: 'Careerist', chart: 'pair', revenue: 8,
     dates: [2022, 0, 5], short: 'qualifiedCpl',
     metrics: [
       ['qualifiedCpl', ['usd', 46, 39]],
@@ -54,7 +54,7 @@ const cases = [
     ]
   },
   {
-    id: 'aesop', name: 'Aesop', chart: 'views',
+    id: 'aesop', name: 'Aesop', chart: 'views', revenue: 9,
     dates: [2026, 2, 4], short: 'igViews',
     metrics: [
       ['igViews', ['compactPair', 180000, 371000]],
@@ -63,6 +63,9 @@ const cases = [
     ]
   }
 ];
+/* Annual revenue of each client, from the CV (number of figures). In English "9-figure", elsewhere an amount. */
+const revenueAmount = { 7: '$1M+', 8: '$10M+', 9: '$100M+' };
+const revenueText = (entry, ui) => (ui.revenueCase || '{n}-figure annual revenue').replace('{n}', entry.revenue).replace('{amt}', revenueAmount[entry.revenue]);
 /* Ads Manager screenshots per case (assets/reports/). Creative thumbnails of NDA cases are blurred in the files. */
 const reports = { withings: 1, starleads: 1, 'toggle-vpn': 1, 'new-mind-start': 1, careerist: 1 };
 
@@ -731,7 +734,7 @@ function renderPage() {
     const [metric, label] = cardResult(entry, ui);
     return `
       <a class="cs-card" id="link-${entry.id}" href="#case-${entry.id}" data-case="${entry.id}" aria-haspopup="dialog">
-        <div class="cs-top"><span class="cs-meta">${sector}</span><h3 class="cs-brand" translate="no">${entry.name}</h3></div>
+        <div class="cs-top"><span class="cs-meta">${sector}</span><h3 class="cs-brand" translate="no">${entry.name}</h3><span class="cs-rev">${revenueText(entry, ui)}</span></div>
         <div class="cs-chart" aria-hidden="true">${cardChart(entry, ui)}</div>
         <div class="cs-result">
           <span class="cs-metric">${metric}</span><span class="cs-label">${label}</span>
@@ -763,7 +766,7 @@ function openCase(entry) {
   document.querySelector('#dialog-brand').textContent = entry.name;
   caseContent.innerHTML = `
       <header class="sheet-head">
-        <p class="case-kicker">${sector} · ${dateRange(entry.dates)}</p>
+        <p class="case-kicker">${sector} · ${revenueText(entry, ui)} · ${dateRange(entry.dates)}</p>
         <h2 class="case-title" id="case-title">${title}</h2>
         <p class="sheet-lead">${approach}</p>
       </header>
