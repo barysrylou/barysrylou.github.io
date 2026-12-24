@@ -60,7 +60,7 @@ const briefs = [
       ['CTA button', 'Shop now']
     ],
     result: {
-      stats: [['Purchase CPA', '$59.95', 'target $60 · control $75'], ['Purchase ROAS', '2.57', 'baseline 2.1'], ['Purchases', '700', 'across 3 versions'], ['Spend', '$41,968', 'total · 8-week test']],
+      stats: [['Purchase CPA', '$59.95', 'target $60 · control $75'], ['Purchase ROAS', '2.57', 'baseline 2.1'], ['Purchases', '700', 'across 3 versions'], ['Spend', '$41,967.51', 'total · 8-week test']],
       read: '• All 3 versions beat the $75 control; 2 of 3 came in under the $60 target ($57.98 and $58.61)\n• ROAS 2.40–2.64 across all three versions, above the 2.1 baseline\n• The third version ($66.81) missed the target, so by the plan it gets a new hook, not a pause\n• The case shows ROAS 2.6: that is the whole account. 2.57 is the total across the 3 versions from this brief',
       next: '• Keep the two winners in scaling\n• Re-hook the third version on the same body\n• Next round: the same life-stage angle with a second creator (trying to conceive, or perimenopause)'
     }
