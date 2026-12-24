@@ -14,7 +14,7 @@ const briefs = [
       ['Objective', 'Purchases of the ScanWatch 2 + Clue Plus bundle on withings.com'],
       ['Primary KPI', 'Purchase CPA at or below $60 (control: $75)'],
       ['Secondary KPIs', 'Purchase ROAS vs the 2.1 baseline, 3-second view rate, hold rate to 15 s, link CTR'],
-      ['Deliverables', '3 hooks on one body = 3 ads, each in 9:16 and 4:5']
+      ['Deliverables', '3 hooks on one body = 3 versions, each in 9:16 and 4:5']
     ],
     core: {
       'Angle': 'Life stage. Pregnancy, birth and postpartum change the body; ScanWatch 2 with Clue helps her understand it again. Health tracking as self-care, not as a gadget.',
@@ -60,9 +60,9 @@ const briefs = [
       ['CTA button', 'Shop now']
     ],
     result: {
-      stats: [['Purchase CPA', '$59.95', 'target $60 · control $75'], ['Purchase ROAS', '2.57', 'baseline 2.1'], ['Purchases', '700', 'from 3 ads'], ['Spend', '$41,968', '8-week test']],
-      read: '• All 3 ads beat the $75 control; 2 of 3 came in under the $60 target ($57.98 and $58.61)\n• ROAS 2.40–2.64 across all three, above the 2.1 baseline\n• The third ad ($66.81) missed the target, so by the plan it gets a new hook, not a pause\n• The case shows ROAS 2.6: that is the whole account. 2.57 is the 3 ads from this brief',
-      next: '• Keep the two winners in scaling\n• Re-hook the third ad on the same body\n• Next round: the same life-stage angle with a second creator (trying to conceive, or perimenopause)'
+      stats: [['Purchase CPA', '$59.95', 'target $60 · control $75'], ['Purchase ROAS', '2.57', 'baseline 2.1'], ['Purchases', '700', 'across 3 versions'], ['Spend', '$41,968', 'total · 8-week test']],
+      read: '• All 3 versions beat the $75 control; 2 of 3 came in under the $60 target ($57.98 and $58.61)\n• ROAS 2.40–2.64 across all three versions, above the 2.1 baseline\n• The third version ($66.81) missed the target, so by the plan it gets a new hook, not a pause\n• The case shows ROAS 2.6: that is the whole account. 2.57 is the total across the 3 versions from this brief',
+      next: '• Keep the two winners in scaling\n• Re-hook the third version on the same body\n• Next round: the same life-stage angle with a second creator (trying to conceive, or perimenopause)'
     }
   },
   {

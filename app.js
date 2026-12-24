@@ -637,7 +637,7 @@ function openBrief(index) {
   const copy = `<dl class="brief-copy">${b.copy.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
   const result = `
     <div class="brief-result">
-      <p class="brief-result-lead">Ads from this brief in the ${caseName(b.caseId)} ad account:</p>
+      <p class="brief-result-lead">Results from this brief in the ${caseName(b.caseId)} ad account:</p>
       <dl class="brief-stats">${b.result.stats.map(([label, value, note]) =>
         `<div><dt>${label}</dt><dd><strong>${value}</strong><span>${note}</span></dd></div>`).join('')}</dl>
       <button type="button" class="report brief-report" data-brief-report aria-haspopup="dialog" aria-label="${caseName(b.caseId)} · ${ui.adResults}">
